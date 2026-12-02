@@ -12,9 +12,9 @@
         "Thursday",
         "Friday"
       ],
+      "closed": false,
       "opens": "08:00",
-      "closes": "18:00",
-      "closed": false
+      "closes": "18:00"
     },
     {
       "days": "Saturday",
@@ -22,9 +22,9 @@
       "dayOfWeek": [
         "Saturday"
       ],
+      "closed": false,
       "opens": "08:00",
-      "closes": "16:00",
-      "closed": false
+      "closes": "16:00"
     },
     {
       "days": "Sunday",
@@ -32,9 +32,9 @@
       "dayOfWeek": [
         "Sunday"
       ],
+      "closed": true,
       "opens": "",
-      "closes": "",
-      "closed": true
+      "closes": ""
     }
   ],
   "inspectionLabel": "VA State Inspections & Emissions",
@@ -47,7 +47,7 @@
     "labor": "12-month/12,000-mile labor warranty"
   },
   "googleRating": {
-    "rating": 4.8,
+    "rating": 4.9,
     "reviewCount": 793
   }
 }

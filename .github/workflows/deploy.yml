@@ -87,46 +87,49 @@ jobs:
           name: site
           path: out
 
-      - name: Connect to SiteGround
-        if: env.SG_SSH_KEY != ''
-        env:
-          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
-          SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/siteground
-          chmod 600 ~/.ssh/siteground
-          ssh-keyscan -p "${SG_SSH_PORT:-18765}" -H "$SG_SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-
-      # --delete mirrors the build, like the manual "delete old files, upload
-      # out/" process; .well-known (SSL checks) and cgi-bin are kept.
-      - name: Upload website
+      # Secrets pasted into GitHub often pick up a stray space or line break,
+      # so every value is trimmed before use.
+      - name: Upload to SiteGround
         if: env.SG_SSH_KEY != ''
         env:
           SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
           SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
           SG_SSH_USER: ${{ secrets.SG_SSH_USER }}
           SG_SITE_PATH: ${{ secrets.SG_SITE_PATH }}
-        run: |
-          test -n "$SG_SITE_PATH" || { echo "::error::SG_SITE_PATH secret missing"; exit 1; }
-          rsync -rlz --delete --chmod=D755,F644 \
-            --filter='P .well-known/' --filter='P cgi-bin/' \
-            -e "ssh -p ${SG_SSH_PORT:-18765} -i ~/.ssh/siteground" \
-            out/ "$SG_SSH_USER@$SG_SSH_HOST:$SG_SITE_PATH/"
-
-      - name: Upload admin
-        if: env.SG_SSH_KEY != ''
-        env:
-          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
-          SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
-          SG_SSH_USER: ${{ secrets.SG_SSH_USER }}
           SG_ADMIN_PATH: ${{ secrets.SG_ADMIN_PATH }}
         run: |
-          if [ -z "$SG_ADMIN_PATH" ]; then echo "::warning::SG_ADMIN_PATH secret missing, so the admin wasn't uploaded."; exit 0; fi
+          trim() { printf '%s' "$1" | tr -d '[:space:]'; }
+          host=$(trim "$SG_SSH_HOST"); user=$(trim "$SG_SSH_USER")
+          port=$(trim "$SG_SSH_PORT"); port=${port:-18765}
+          site=$(trim "$SG_SITE_PATH"); site=${site%/}
+          admin=$(trim "$SG_ADMIN_PATH"); admin=${admin%/}
+          for name in host user site; do
+            [ -n "${!name}" ] || { echo "::error::Secret for $name is missing (see docs/ADMIN.md)"; exit 1; }
+          done
+
+          install -m 700 -d ~/.ssh
+          # The key keeps its line breaks; only Windows line endings are removed.
+          printf '%s\n' "$SG_SSH_KEY" | tr -d '\r' > ~/.ssh/siteground
+          chmod 600 ~/.ssh/siteground
+          ssh-keyscan -p "$port" -H "$host" >> ~/.ssh/known_hosts 2>/dev/null \
+            || { echo "::error::Can't reach $host on port $port"; exit 1; }
+          ssh_cmd="ssh -p $port -i $HOME/.ssh/siteground -o BatchMode=yes"
+
+          # --delete mirrors the build, like the manual "delete old files,
+          # upload out/" process; .well-known (SSL checks) and cgi-bin are kept.
+          echo "Uploading the website..."
           rsync -rlz --delete --chmod=D755,F644 \
             --filter='P .well-known/' --filter='P cgi-bin/' \
-            -e "ssh -p ${SG_SSH_PORT:-18765} -i ~/.ssh/siteground" \
-            admin/ "$SG_SSH_USER@$SG_SSH_HOST:$SG_ADMIN_PATH/"
+            -e "$ssh_cmd" out/ "$user@$host:$site/"
+
+          if [ -n "$admin" ]; then
+            echo "Uploading the admin..."
+            rsync -rlz --delete --chmod=D755,F644 \
+              --filter='P .well-known/' --filter='P cgi-bin/' \
+              -e "$ssh_cmd" admin/ "$user@$host:$admin/"
+          else
+            echo "::warning::SG_ADMIN_PATH secret missing, so the admin wasn't uploaded."
+          fi
 
       - name: Done
         if: env.SG_SSH_KEY != ''

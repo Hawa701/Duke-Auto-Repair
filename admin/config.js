@@ -200,6 +200,24 @@ window.DUKE_CMS_CONFIG = {
           "format": "json",
           "fields": [
             {
+              "name": "senderEmail",
+              "label": "Coupon emails are sent from",
+              "hint": "Must be a real mailbox on the SiteGround account (Site Tools → Email → Accounts), or emails may not be delivered. Also shown on the claim form and thank-you page.",
+              "pattern": [
+                "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                "Enter an email address"
+              ]
+            },
+            {
+              "name": "shopCopyEmail",
+              "label": "Shop's copy of each coupon email goes to",
+              "hint": "Gets a hidden copy (BCC) of every coupon sent, to track leads.",
+              "pattern": [
+                "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                "Enter an email address"
+              ]
+            },
+            {
               "name": "coupons",
               "label": "Coupons",
               "hint": "Shown on the Coupons page in this order, grouped into rows. The claim email uses the same details.",

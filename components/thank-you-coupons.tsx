@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
 import { business, withBookingPopup } from "@/lib/business";
-import { couponsForCodes } from "@/lib/coupons";
+import { couponSenderEmail, couponsForCodes } from "@/lib/coupons";
 import CouponCard from "./coupon-card";
 import Icon from "./icon";
 
@@ -93,7 +93,7 @@ export default function ThankYouCoupons() {
           <>
             We&apos;ve also emailed your{" "}
             {claimed.length > 1 ? "coupons" : "coupon"} from{" "}
-            <b>{business.email}</b>. Check your spam folder if you don&apos;t
+            <b>{couponSenderEmail}</b>. Check your spam folder if you don&apos;t
             see it.
           </>
         )}

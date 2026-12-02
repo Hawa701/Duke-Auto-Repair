@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   couponFormAction,
   couponGroups,
+  couponSenderEmail,
   coupons,
   thankYouHref,
 } from "@/lib/coupons";
@@ -306,7 +307,7 @@ export default function CouponClaim() {
           <Icon name="arrow" />
         </button>
         <p className="coupon-claim__fine">
-          Your coupon is emailed from {business.email}. We only use your
+          Your coupon is emailed from {couponSenderEmail}. We only use your
           details for your visit.
         </p>
       </form>

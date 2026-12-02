@@ -121,8 +121,7 @@ export default function ContactPage() {
                     ))}
                   </dl>
                   <p className="contact-hours-note">
-                    (Saturday inspections: {business.saturdayInspections},
-                    subject to availability)
+                    (Saturday inspections subject to availability)
                   </p>
                 </div>
               </div>

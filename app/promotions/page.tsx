@@ -24,7 +24,7 @@ export default function CouponsPage() {
   return (
     <div className="coupons-page">
       <PageHeader
-        title="Alexandria Auto Repair Deals & Offers"
+        title="Duke Auto Repair Deals & Offers"
         breadcrumb="Promotions"
         description="Claim a coupon to get it by email, then show it on your phone or print it at checkout."
         image="/images/about/shop-floor.jpg"

@@ -7,6 +7,16 @@ export type GoogleRatingData = {
   attributions: { provider: string; uri: string | null }[];
 };
 
+/**
+ * Review count as shown on the site: rounded down to the nearest ten with a
+ * plus (793 -> "790+"), so every badge matches the "790+ reviews" wording in
+ * the page copy and stays true as new reviews come in.
+ */
+export function reviewCountLabel(count: number): string {
+  const floor = Math.floor(count / 10) * 10;
+  return `${new Intl.NumberFormat("en-US").format(floor)}+`;
+}
+
 let configured = false;
 let resolvedPlaceId: string | undefined;
 let inFlight: Promise<GoogleRatingData> | undefined;

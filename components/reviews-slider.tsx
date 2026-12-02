@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { business } from "@/lib/business";
 import { customerReviews } from "@/lib/customer-reviews";
+import { reviewCountLabel } from "@/lib/google-reviews";
 import { useGoogleRating } from "./google-reviews-provider";
 import GoogleMark from "./google-mark";
 import Icon, { Stars } from "./icon";
@@ -17,9 +18,7 @@ export default function ReviewsSlider() {
   const [index, setIndex] = useState(0);
   const review = customerReviews[index];
   const total = customerReviews.length;
-  const count = data
-    ? new Intl.NumberFormat("en-US").format(data.reviewCount)
-    : null;
+  const count = data ? reviewCountLabel(data.reviewCount) : null;
 
   return (
     <section className="reviews-slider" aria-labelledby="reviews-slider-title">

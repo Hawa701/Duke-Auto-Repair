@@ -316,7 +316,7 @@ export const services: Service[] = [
     summary: "Overheating, coolant leaks, radiators, and water pumps.",
     icon: "fluids",
     heading: "Cooling System Repair in Alexandria, VA",
-    intro: "Is your car overheating? Have you noticed coolant leaking underneath your vehicle or your temperature gauge rising higher than normal? Cooling system problems can lead to serious and expensive engine damage if left untreated. At Duke Auto Repair (5220 Duke St, Alexandria, VA), our ASE-certified technicians diagnose and repair cooling system problems—backed by a photo-based Digital Vehicle Inspection and 780+ 5-star local reviews—to keep your engine running at the proper temperature.",
+    intro: "Is your car overheating? Have you noticed coolant leaking underneath your vehicle or your temperature gauge rising higher than normal? Cooling system problems can lead to serious and expensive engine damage if left untreated. At Duke Auto Repair (5220 Duke St, Alexandria, VA), our ASE-certified technicians diagnose and repair cooling system problems—backed by a photo-based Digital Vehicle Inspection and 790+ 5-star local reviews—to keep your engine running at the proper temperature.",
     image: "/images/services/cooling-flush.jpg",
     imagePosition: "center 45%",
     gallery: [
@@ -371,7 +371,7 @@ export const services: Service[] = [
       },
       {
         title: "Honest Diagnostics With Zero Guesswork",
-        body: "Over 780 Alexandria drivers rate Duke Auto Repair 4.8 stars because we test the entire heating and cooling loop first and send clear inspection photos straight to your phone before any repair begins.",
+        body: "Over 790 Alexandria drivers rate Duke Auto Repair 4.8 stars because we test the entire heating and cooling loop first and send clear inspection photos straight to your phone before any repair begins.",
       },
       {
         title: "Car Heater Repair Near Me",

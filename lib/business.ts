@@ -23,10 +23,10 @@ export const business = {
     { days: "Saturday", short: "Sat", time: "8:00 AM – 4:00 PM" },
     { days: "Sunday", short: "Sun", time: "Closed" },
   ],
-  // Content & UX Guide (revised), section 1: utility bar centre text.
+  // Content & UX Guide (revised), section 1: utility bar centre text. Same
+  // hours as the Google Business Profile (and `hours` above): Sat 8AM–4PM.
   inspectionHours:
-    "VA State Inspections & Emissions: Mon–Fri 8AM–6PM | Sat 8:30AM–4PM",
-  saturdayInspections: "8:30 AM – 4:00 PM",
+    "VA State Inspections & Emissions: Mon–Fri 8AM–6PM | Sat 8AM–4PM",
   laborRate: "$165/hr",
   paymentMethods: [
     "Debit and credit cards",

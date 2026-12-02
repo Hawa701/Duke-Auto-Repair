@@ -131,6 +131,7 @@ jobs:
             echo "::warning::SG_ADMIN_PATH secret missing, so the admin wasn't uploaded."
           fi
 
-      - name: Done
-        if: env.SG_SSH_KEY != ''
-        run: echo "::notice::Live at https://www.dukeautorepair.com (admin at https://admin.dukeautorepair.com)"
+          # SiteGround's page cache keeps pages for up to 5 minutes (set in
+          # public/.htaccess), so the update shows within 5 minutes.
+          echo "::notice::Uploaded. Changes show on the site within 5 minutes (SiteGround page cache)."
+

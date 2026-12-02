@@ -13,7 +13,17 @@
       in the GitHub repo. Every save is a commit to main, and the GitHub
       Action builds the site and uploads it to SiteGround in a few minutes.
       Sign in with "Sign In with Token" (see docs/ADMIN.md).
+
+      The settings are in config.js, not config.yml: SiteGround refuses to
+      serve .yml files, so the CMS is started by hand with them.
     -->
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script src="config.js"></script>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script>
+      CMS.init({ config: window.DUKE_CMS_CONFIG });
+    </script>
   </body>
 </html>

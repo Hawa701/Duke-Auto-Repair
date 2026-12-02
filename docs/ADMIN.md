@@ -10,7 +10,7 @@ Admin (or a merged pull request)
   → upload to SiteGround: dukeautorepair.com (+ the admin itself)
 ```
 
-A change is live about **3–5 minutes** after you click Save. If a check
+A change is live about **5–10 minutes** after you click Save (build and upload, then SiteGround's page cache refreshes). If a check
 fails, nothing is uploaded and the live site stays as it was; the reason is
 shown in GitHub under **Actions**.
 
@@ -131,6 +131,13 @@ isn't set up. (It can be added later with a GitHub OAuth app.)
 
 ## Checking a change went live
 
+SiteGround keeps a cached copy of each page for up to **5 minutes** (set in
+`public/.htaccess`), so a change can take a few minutes after the upload to
+show. To see it immediately, flush the cache in Site Tools → Speed → Caching
+→ Dynamic Cache.
+
+### Is it live?
+
 GitHub → **Actions**: the latest "Build and deploy" run shows ✓ when the site
 is updated. A ✗ means nothing was uploaded; open the run and read the
 **Build** step for the problem (for example "shop photo 2 needs alt text"),
@@ -149,7 +156,8 @@ Every save is a commit. GitHub → the repo → **Commits** → open the commit 
 - `npm run content` checks `content/` and writes `lib/generated/` (also run
   automatically before `npm run dev` and `npm run build`). `lib/generated/` is
   not committed.
-- The admin's form fields are defined in `admin/config.yml`; the matching
+- The admin's form fields are defined in `admin/config.js` (not `config.yml`:
+  SiteGround refuses to serve `.yml` files); the matching
   checks are in `scripts/build-content.mjs`. Keep them in step.
 - Code changes still go through pull requests. Each pull request is built and
   checked by the same Action, but only `main` is deployed.

@@ -1,10 +1,11 @@
 import { business } from "./business";
 import type { GoogleRatingData } from "./google-reviews";
 
-// Manually supplied Google listing snapshot. Live API results take precedence.
+// Manually supplied Google listing snapshot (793 reviews, Nov 2026). Live API
+// results take precedence.
 export const googleReviewSnapshot: GoogleRatingData = {
   rating: 4.8,
-  reviewCount: 789,
+  reviewCount: 793,
   mapsUrl: business.googleReviewsUrl,
   attributions: [],
 };

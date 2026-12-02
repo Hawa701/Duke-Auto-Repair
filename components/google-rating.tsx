@@ -1,6 +1,7 @@
 "use client";
 
 import { business } from "@/lib/business";
+import { reviewCountLabel } from "@/lib/google-reviews";
 import { useGoogleRating } from "./google-reviews-provider";
 import { Stars } from "./icon";
 import GoogleMark from "./google-mark";
@@ -17,9 +18,7 @@ export default function GoogleRating({
 }) {
   const data = useGoogleRating();
   const score = data?.rating.toFixed(1);
-  const count = data
-    ? new Intl.NumberFormat("en-US").format(data.reviewCount)
-    : null;
+  const count = data ? reviewCountLabel(data.reviewCount) : null;
   const link = business.googleReviewsUrl;
   const attribution = (
     <span className="google-maps-attribution" translate="no">

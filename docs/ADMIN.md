@@ -131,6 +131,13 @@ isn't set up. (It can be added later with a GitHub OAuth app.)
 
 ## Checking a change went live
 
+After uploading, the deploy also clears SiteGround's page cache (the same as
+Site Tools → Speed → Caching → Flush). If a run shows the warning "Couldn't
+clear the cache", flush it there by hand; otherwise visitors keep seeing the
+old pages for a while.
+
+### Is it live?
+
 GitHub → **Actions**: the latest "Build and deploy" run shows ✓ when the site
 is updated. A ✗ means nothing was uploaded; open the run and read the
 **Build** step for the problem (for example "shop photo 2 needs alt text"),

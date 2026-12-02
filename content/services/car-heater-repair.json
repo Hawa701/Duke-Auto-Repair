@@ -1,0 +1,46 @@
+{
+  "slug": "car-heater-repair",
+  "order": 90,
+  "group": "repairs",
+  "name": "Car Heating System Service",
+  "summary": "Heater core, blower motor, thermostat, and defrost repair.",
+  "icon": "heating",
+  "metaTitle": "Car Heater Repair in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Car heater blowing cold air or defroster weak? Get fast heater core, thermostat & blower motor repair at Duke Auto Repair in Alexandria, VA.",
+  "heading": "Car Heater Repair in Alexandria, VA",
+  "intro": "Is your car heater blowing cold air when freezing temperatures hit Northern Virginia? A weak heater or foggy windshield defroster isn't just uncomfortable—it’s a winter visibility and safety hazard. At Duke Auto Repair (5220 Duke St, Alexandria, VA), our ASE-certified technicians quickly pinpoint heating and defrost issues with a photo-backed Digital Vehicle Inspection so you stay warm and safe on the road.",
+  "image": "/images/services/heater-engine-bay.jpg",
+  "imageAlt": "Open hood engine bay inspection during car heating and cooling system diagnostics at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 50%",
+  "gallery": [
+    {
+      "src": "/images/services/heater-climate-control.jpg",
+      "alt": "Audi climate control system set to HI during car heater repair and cabin heat testing at Duke Auto Repair in Alexandria, VA",
+      "position": "center 25%"
+    },
+    {
+      "src": "/images/services/heater-climate-control-2.jpg",
+      "alt": "Audi dashboard climate controls checked during car heater and defrost testing at Duke Auto Repair in Alexandria, VA",
+      "position": "center 25%"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Signs Your Car Heating System Needs Repair",
+      "body": "Heater blowing cold or lukewarm air, windshield defroster failing to clear fog or ice, weak airflow from cabin vents, sweet antifreeze odor inside the cabin, fogging on the inside of your windows, or strange noises when turning on the fan."
+    },
+    {
+      "title": "Our Car Heating System Services",
+      "body": "Heater core diagnosis, flush, and replacement; blower motor and resistor repair; thermostat and coolant level/flow testing; heater hose and control valve replacement; blend door actuator repair; and full heating and defrost system performance checks."
+    },
+    {
+      "title": "Honest Diagnostics With Zero Guesswork",
+      "body": "Over 790 Alexandria drivers rate Duke Auto Repair 4.8 stars because we test the entire heating and cooling loop first and send clear inspection photos straight to your phone before any repair begins."
+    },
+    {
+      "title": "Car Heater Repair Near Me",
+      "body": "Don't get stuck commuting in a freezing cabin this winter. Duke Auto Repair proudly serves Alexandria, Springfield, Kingstowne, Franconia, and surrounding Northern Virginia communities. Call (703) 212-0608, stop by 5220 Duke St, Alexandria, VA, or schedule your heater service online today!"
+    }
+  ],
+  "banner": "Stay Warm This Winter – Car Heater Repair at Duke Auto Repair."
+}

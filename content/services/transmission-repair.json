@@ -1,0 +1,54 @@
+{
+  "slug": "transmission-repair",
+  "order": 110,
+  "group": "repairs",
+  "name": "Transmission & Drivetrain",
+  "summary": "Transmission diagnostics, fluid flushes, and major repair.",
+  "icon": "transmission",
+  "metaTitle": "Transmission Repair & Fluid Flush Alexandria, VA | Duke",
+  "metaDescription": "Honest transmission repair and fluid exchanges in Alexandria, VA. Our ASE-certified mechanics diagnose slipping gears, clutches & drivetrains.",
+  "heading": "Transmission Repair and Service in Alexandria, VA",
+  "intro": "Your transmission is the most complex mechanical component in your vehicle. If you are experiencing slipping gears, delayed engagement, harsh shifting, or a burning smell, you need expert intervention immediately from the team at Duke Auto Repair.",
+  "image": "/images/shop/undercarriage-lift.jpg",
+  "imageAlt": "Technician performing transmission repair and fluid service in Alexandria VA",
+  "imagePosition": "center 45%",
+  "gallery": [
+    {
+      "src": "/images/services/transmission-bg-pf5.jpg",
+      "alt": "ASE-certified technician performing a BG transmission fluid flush and exchange on a lifted vehicle at Duke Auto Repair in Alexandria, VA",
+      "position": "center 60%"
+    },
+    {
+      "src": "/images/services/transmission-bg-pf5-2.jpg",
+      "alt": "BG PF5 transmission fluid exchange machine connected under a lifted vehicle at Duke Auto Repair in Alexandria, VA",
+      "position": "center 60%"
+    },
+    {
+      "src": "/images/services/transmission-fluid-before.jpg",
+      "alt": "Before and after transmission fluid flush comparison showing dark used fluid on a BG PF5 exchange machine at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/transmission-fluid-after.jpg",
+      "alt": "Before and after transmission fluid flush comparison showing clean red transmission fluid on a BG PF5 exchange machine at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Transmission Diagnostics",
+      "body": "Transmission issues cause anxiety, but many problems are minor. Before assuming you need a costly rebuild, our technicians perform computerized diagnostics to check for faulty solenoids, sensors, or low fluid levels causing the poor shifting."
+    },
+    {
+      "title": "Transmission Fluid Flushes",
+      "body": "Old, burnt transmission fluid is the leading cause of premature failure. We offer professional transmission fluid exchanges to remove the degraded fluid and metal shavings, replacing it with fresh, high-quality fluid to protect the gears."
+    },
+    {
+      "title": "Major Transmission Repair",
+      "body": "Should your vehicle require a complete transmission replacement or rebuild, our team will walk you through the itemized estimate."
+    },
+    {
+      "title": "Transmission Repair Near Me",
+      "body": "When you need honest transmission diagnostics and repair in Alexandria, VA, locals trust Duke Auto Repair. Don't wait until it breaks—visit us at 5220 Duke St, Alexandria, VA 22304."
+    }
+  ],
+  "banner": "Honest Transmission Diagnostics – Stop By Duke Auto Repair."
+}

@@ -1,6 +1,8 @@
 """Read-only checks against a running local site. No external URLs are requested."""
 
 from collections import Counter
+import json
+from pathlib import Path
 from html.parser import HTMLParser
 import re
 import sys
@@ -9,14 +11,19 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import urlopen
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/")
+# Service pages and articles come from content/ (via lib/generated/, built by
+# scripts/build-content.mjs), so pages added in the admin are checked too.
+GENERATED = Path(__file__).resolve().parent.parent / "lib" / "generated"
+SERVICES = json.loads((GENERATED / "services.json").read_text(encoding="utf-8"))
+ARTICLES = json.loads((GENERATED / "articles.json").read_text(encoding="utf-8"))
+PUBLISHED = [a for a in ARTICLES if a.get("body") and a.get("subheading") and a.get("image") and a.get("date")]
 ROUTES = (
     ['/', '/about-us', '/services', '/vehicles', '/reviews', '/contact', '/promotions', '/thank-you-coupons', '/car-tips', '/quote']
-    # Root-level pages from the Master SEO Blueprint.
-    + ['/brake-repair', '/check-engine-light-diagnostic', '/virginia-safety-inspection', '/virginia-emissions-inspection', '/wheel-alignment', '/oil-change-service', '/car-ac-repair', '/cooling-system-repair', '/car-heater-repair', '/suspension-repair', '/transmission-repair', '/tire-shop-alexandria', '/mechanic-alexandria-va', '/auto-electrical-repair', '/auto-tune-up']
+    # Root-level service pages (Master SEO Blueprint).
+    + [f"/{service['slug']}" for service in SERVICES]
     + ['/toyota-mechanic', '/honda-repairs', '/nissan-repair-shop', '/ford-service', '/hyundai-maintenance', '/chevy-repair', '/bmw-service', '/mercedes-service', '/jeep-repair-shop', '/lexus-mechanic', '/audi-repair']
-    + [f'/car-tips/{slug}' for slug in ['diagnosing-vehicle-alignment-issues', 'winter-driving-tips-northern-virginia', 'what-your-check-engine-light-means']]
-    # Car Tips articles at the site root (Master SEO Blueprint, section 4).
-    + ['/how-long-do-brake-pads-last', '/gas-cap-is-loose', '/tires-balding', '/why-does-my-car-shake-when-i-brake', '/why-are-my-brakes-squeaking', '/why-is-my-check-engine-light-flashing', '/why-is-my-oil-light-on', '/how-often-should-i-change-my-transmission-fluid', '/clicking-sound-when-trying-to-start-the-car', '/why-is-my-car-ac-blowing-hot-air', '/how-long-does-a-wheel-alignment-take', '/what-is-a-wheel-alignment', '/how-long-does-an-oil-change-take', '/when-to-get-a-brake-pad-replacement']
+    # Car Tips articles: at the site root or under /car-tips/.
+    + [f"/{a['slug']}" if a.get("root") else f"/car-tips/{a['slug']}" for a in PUBLISHED]
 )
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -118,7 +125,7 @@ for route, document in documents.items():
             assert fetch(asset)[0] == 200, f"{route}: missing CSS asset {asset}"
 
 # Old URLs: no page in the build (on the live server .htaccess 301s them).
-for removed in ["/blog", "/tires", "/about", "/coupons", "/services/brakes", "/services/oil-change", "/vehicles/toyota", "/bmw-repair", "/vehicles/subaru", "/vehicles/chrysler"]:
+for removed in ["/blog", "/emissions-test", "/tires", "/about", "/coupons", "/services/brakes", "/services/oil-change", "/vehicles/toyota", "/bmw-repair", "/vehicles/subaru", "/vehicles/chrysler"]:
     assert fetch(removed)[0] == 404, f"Removed {removed} route should return 404"
 print("PASS internal page/section links, stylesheets, fonts, background images, and removed routes")
 print("NOTE: These are document checks, not browser viewport or visual tests.")

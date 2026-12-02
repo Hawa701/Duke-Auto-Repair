@@ -1,0 +1,133 @@
+# Builds the site on every change and uploads it to SiteGround.
+#
+# - Push to main (a merged pull request, or a save in the admin at
+#   admin.dukeautorepair.com): check content -> build -> check pages ->
+#   upload the site to dukeautorepair.com and the admin to
+#   admin.dukeautorepair.com.
+# - Pull request: the same checks, without uploading.
+# - Actions tab -> "Build and deploy" -> "Run workflow": rebuild and upload
+#   on demand (e.g. after changing a secret).
+#
+# If any check fails, nothing is uploaded and the live site stays as it was.
+# Each run also keeps the built site as a download ("site" artifact).
+# Setup (SiteGround SSH key and the repository secrets): docs/ADMIN.md.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# One deploy at a time; a newer save waits for the running one, then wins.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # npm ci is exact; if the lock file is out of step, fall back to install.
+      - name: Install
+        run: npm ci || npm install
+
+      - name: Build (content check runs first)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          NEXT_PUBLIC_GOOGLE_PLACE_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_PLACE_ID }}
+
+      - name: Check every page
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory out > /dev/null 2>&1 &
+          sleep 2
+          python3 scripts/check-site.py http://127.0.0.1:8080
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out/
+          include-hidden-files: true # .htaccess
+          retention-days: 14
+
+  deploy:
+    name: Upload to SiteGround
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+    steps:
+      - name: Skip if SiteGround isn't set up yet
+        if: env.SG_SSH_KEY == ''
+        run: echo "::warning::SG_SSH_KEY secret missing, so nothing was uploaded. See docs/ADMIN.md."
+
+      - uses: actions/checkout@v4
+        if: env.SG_SSH_KEY != ''
+        with:
+          sparse-checkout: admin
+
+      - uses: actions/download-artifact@v4
+        if: env.SG_SSH_KEY != ''
+        with:
+          name: site
+          path: out
+
+      - name: Connect to SiteGround
+        if: env.SG_SSH_KEY != ''
+        env:
+          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
+          SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/siteground
+          chmod 600 ~/.ssh/siteground
+          ssh-keyscan -p "${SG_SSH_PORT:-18765}" -H "$SG_SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      # --delete mirrors the build, like the manual "delete old files, upload
+      # out/" process; .well-known (SSL checks) and cgi-bin are kept.
+      - name: Upload website
+        if: env.SG_SSH_KEY != ''
+        env:
+          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
+          SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
+          SG_SSH_USER: ${{ secrets.SG_SSH_USER }}
+          SG_SITE_PATH: ${{ secrets.SG_SITE_PATH }}
+        run: |
+          test -n "$SG_SITE_PATH" || { echo "::error::SG_SITE_PATH secret missing"; exit 1; }
+          rsync -rlz --delete --chmod=D755,F644 \
+            --filter='P .well-known/' --filter='P cgi-bin/' \
+            -e "ssh -p ${SG_SSH_PORT:-18765} -i ~/.ssh/siteground" \
+            out/ "$SG_SSH_USER@$SG_SSH_HOST:$SG_SITE_PATH/"
+
+      - name: Upload admin
+        if: env.SG_SSH_KEY != ''
+        env:
+          SG_SSH_HOST: ${{ secrets.SG_SSH_HOST }}
+          SG_SSH_PORT: ${{ secrets.SG_SSH_PORT }}
+          SG_SSH_USER: ${{ secrets.SG_SSH_USER }}
+          SG_ADMIN_PATH: ${{ secrets.SG_ADMIN_PATH }}
+        run: |
+          if [ -z "$SG_ADMIN_PATH" ]; then echo "::warning::SG_ADMIN_PATH secret missing, so the admin wasn't uploaded."; exit 0; fi
+          rsync -rlz --delete --chmod=D755,F644 \
+            --filter='P .well-known/' --filter='P cgi-bin/' \
+            -e "ssh -p ${SG_SSH_PORT:-18765} -i ~/.ssh/siteground" \
+            admin/ "$SG_SSH_USER@$SG_SSH_HOST:$SG_ADMIN_PATH/"
+
+      - name: Done
+        if: env.SG_SSH_KEY != ''
+        run: echo "::notice::Live at https://www.dukeautorepair.com (admin at https://admin.dukeautorepair.com)"

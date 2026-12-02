@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-content.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-content.mjs",
     "build": "next build && node scripts/fix-segment-files.mjs",
+    "content": "node scripts/build-content.mjs",
     "start": "next start",
     "lint": "eslint",
     "test:google-reviews": "node --test scripts/google-reviews.test.cjs",

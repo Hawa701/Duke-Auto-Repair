@@ -1,0 +1,53 @@
+{
+  "phone": "(703) 212-0608",
+  "email": "service@dukeautorepair.com",
+  "hours": [
+    {
+      "days": "Monday – Friday",
+      "short": "Mon–Fri",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00",
+      "closed": false
+    },
+    {
+      "days": "Saturday",
+      "short": "Sat",
+      "dayOfWeek": [
+        "Saturday"
+      ],
+      "opens": "08:00",
+      "closes": "16:00",
+      "closed": false
+    },
+    {
+      "days": "Sunday",
+      "short": "Sun",
+      "dayOfWeek": [
+        "Sunday"
+      ],
+      "opens": "",
+      "closes": "",
+      "closed": true
+    }
+  ],
+  "inspectionLabel": "VA State Inspections & Emissions",
+  "laborRate": "$165/hr",
+  "bookingUrl": "https://booking.shopgenie.io/?r=23ldgo",
+  "warranty": {
+    "short": "24-Month / 24K-Mile",
+    "long": "24-Month / 24,000-Mile Warranty",
+    "parts": "24-month/24,000-mile parts warranty",
+    "labor": "12-month/12,000-mile labor warranty"
+  },
+  "googleRating": {
+    "rating": 4.8,
+    "reviewCount": 793
+  }
+}

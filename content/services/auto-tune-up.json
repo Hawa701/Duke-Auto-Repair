@@ -1,0 +1,48 @@
+{
+  "slug": "auto-tune-up",
+  "order": 150,
+  "group": "maintenance",
+  "name": "Auto Tune-Up Service",
+  "summary": "Spark plugs, ignition, filters, and belts.",
+  "icon": "tune-up",
+  "metaTitle": "Auto Tune-Up Service in Alexandria, VA | Duke Auto",
+  "metaDescription": "Keep your engine running smoothly with an auto tune-up service in Alexandria, VA. We replace spark plugs, filters, and inspect belts.",
+  "heading": "Auto Tune-Up Service in Alexandria, VA",
+  "intro": "The absolute best way to keep your vehicle running past 200,000 miles is strict adherence to preventative maintenance. A comprehensive engine tune-up at Duke Auto Repair restores lost power, improves fuel efficiency, and prevents costly breakdowns down the road.",
+  "image": "/images/services/tune-up-maintenance.jpg",
+  "imageAlt": "ASE-certified mechanics performing preventative engine maintenance and fluid checks during an auto tune-up at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 40%",
+  "gallery": [
+    {
+      "src": "/images/services/tune-up-ignition.jpg",
+      "alt": "ASE-certified technician inspecting ignition coils, spark plugs, and upper engine components during an auto tune-up service at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/tune-up-dvi-tablet.jpg",
+      "alt": "Technician performing a Digital Vehicle Inspection (DVI) with a tablet under the hood during scheduled maintenance at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/mechanic-open-hood.jpg",
+      "alt": "Mechanic replacing an engine air filter during a comprehensive auto tune-up service at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/tune-up-belts-hoses.jpg",
+      "alt": "Two ASE-certified technicians inspecting belts, hoses, and engine components during a tune-up at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Spark Plugs & Ignition Services",
+      "body": "Worn spark plugs and failing ignition coils can cause engine misfires, rough idling, and poor gas mileage. We replace these components to ensure your engine runs cleanly and smoothly."
+    },
+    {
+      "title": "Filters, Belts, & Fluids",
+      "body": "Our tune-up services include checking and replacing dirty engine air filters, worn serpentine belts, and checking essential fluids. Every service includes a complimentary Digital Vehicle Inspection (DVI) for complete transparency."
+    },
+    {
+      "title": "Tune-Up Service Near Me",
+      "body": "Looking for a trusted shop to perform an auto tune-up in Alexandria, VA? Avoid the quick-lube chains and get dealership-level care by visiting Duke Auto Repair at 5220 Duke St, Alexandria, VA 22304."
+    }
+  ],
+  "banner": "Restore Your Engine's Power – Tune-Ups at Duke Auto Repair."
+}

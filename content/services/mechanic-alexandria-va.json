@@ -1,0 +1,49 @@
+{
+  "slug": "mechanic-alexandria-va",
+  "order": 130,
+  "group": "repairs",
+  "name": "General Mechanic Services",
+  "summary": "Comprehensive repairs from ASE-certified mechanics.",
+  "icon": "wrench",
+  "metaTitle": "ASE-Certified Mechanics in Alexandria, VA | Duke Auto",
+  "metaDescription": "Need a reliable mechanic in Alexandria, VA? Our ASE-certified technicians provide honest, flat-rate auto repair with full digital inspections.",
+  "heading": "ASE-Certified Mechanics in Alexandria, VA",
+  "intro": "Finding a trustworthy mechanic can be a challenge. At Duke Auto Repair, we provide dealership expertise without the dealership markup. Our ASE-certified technicians combine decades of hands-on experience with modern diagnostic equipment to keep your vehicle running smoothly.",
+  "image": "/images/services/mechanics-flashlight.jpg",
+  "imageAlt": "Two ASE-certified mechanics inspecting engine components with a flashlight during general auto repair diagnostics at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 40%",
+  "gallery": [
+    {
+      "src": "/images/services/mechanic-obd2-scan.jpg",
+      "alt": "Mechanic sitting in the driver's seat using a handheld OBD2 computer diagnostics scanner at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/german-sedan-engine-bay.jpg",
+      "alt": "Open hood engine bay inspection and maintenance on a German sedan at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/engine-valve-cover.jpg",
+      "alt": "Close-up of a vehicle engine with the valve cover removed during internal engine repairs at Duke Auto Repair in Alexandria, VA",
+      "position": "center 45%"
+    },
+    {
+      "src": "/images/services/mechanic-open-hood.jpg",
+      "alt": "ASE-certified mechanic servicing an open-hood vehicle in the service bay at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Comprehensive Mechanical Repairs",
+      "body": "From minor fluid leaks to complex drivetrain components, our experienced team provides comprehensive automotive maintenance, diagnostics, and mechanical repairs."
+    },
+    {
+      "title": "Digital Vehicle Inspections (DVI)",
+      "body": "We believe in complete transparency. Before approving any flat-rate estimate, our mechanics will text you photos, videos, and detailed notes of your engine and undercarriage so you can see exactly what we see."
+    },
+    {
+      "title": "Mechanic Near Me",
+      "body": "When you need a reliable mechanic in Alexandria, VA, trust the team that treats every customer like family. Visit us at 5220 Duke St, Alexandria, VA 22304 or contact us to book an appointment."
+    }
+  ],
+  "banner": "Trusted Mechanics on Duke St – Book with Duke Auto Repair."
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "oil-change-service",
+  "order": 60,
+  "group": "maintenance",
+  "name": "General Maintenance & Oil Changes",
+  "summary": "Full-synthetic oil changes with a free DVI, factory maintenance.",
+  "icon": "oil",
+  "metaTitle": "Oil Change Service Near Me | Alexandria, VA | Duke Auto",
+  "metaDescription": "Looking for an oil change service near me in Alexandria, VA? Every full-synthetic oil change at Duke Auto includes a complimentary Digital Vehicle Inspection.",
+  "heading": "Oil Changes and Preventative Maintenance in Alexandria, VA",
+  "intro": "The absolute best way to keep your vehicle running past 200,000 miles is strict adherence to factory preventative maintenance. While quick-lube chains rush you in and out, Duke Auto Repair takes the time to perform a thorough health check with every oil change.",
+  "image": "/images/shop/oil-check.jpg",
+  "imageAlt": "Mechanic performing full synthetic oil change service in Alexandria VA",
+  "imagePosition": "center 45%",
+  "gallery": [
+    {
+      "src": "/images/services/oil-mobil1-pour.jpg",
+      "alt": "ASE-certified technician pouring Mobil 1 full synthetic motor oil into a Toyota V6 engine during an oil change service at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/oil-mobil1-pour-2.jpg",
+      "alt": "Technician refilling a Toyota V6 engine with Mobil 1 full synthetic motor oil during an oil change at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/shop/oil-check-2.jpg",
+      "alt": "Two Duke Auto technicians checking under the hood during an oil service"
+    },
+    {
+      "src": "/images/shop/oil-check-3.jpg",
+      "alt": "Technician checking engine fluids with a shop rag in hand"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Full-Synthetic Oil Changes & DVI",
+      "body": "We use premium full-synthetic and conventional motor oils tailored specifically to your engine's requirements. Every single oil change at Duke Auto Repair includes a complimentary Digital Vehicle Inspection (DVI). Our mechanics will text you photos of your tire tread, brake pads, and suspension components so you have a complete health profile of your vehicle."
+    },
+    {
+      "title": "Factory Scheduled Maintenance",
+      "body": "Don't pay dealership prices for your 30k, 60k, 90k, or 120k factory maintenance milestones. Our ASE mechanics perform the exact same comprehensive services, fluid flushes, and inspections required to keep your warranty fully intact."
+    },
+    {
+      "title": "Oil Change Near Me",
+      "body": "Looking for a trustworthy oil change in Alexandria, VA that includes a real mechanic's inspection? Look no further than Duke Auto Repair. Schedule your maintenance today at 5220 Duke St."
+    }
+  ],
+  "banner": "Protect Your Engine – Book Your Preventative Maintenance Today."
+}

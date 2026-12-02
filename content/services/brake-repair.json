@@ -1,0 +1,44 @@
+{
+  "slug": "brake-repair",
+  "order": 10,
+  "group": "repairs",
+  "name": "Brake Services",
+  "summary": "Brake inspections with DVI photos, pads, rotors, and ABS.",
+  "icon": "brakes",
+  "metaTitle": "Brake Repair & Service in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Need reliable brake repair in Alexandria, VA? Our ASE-certified mechanics provide brake pad, rotor & fluid service with Digital Vehicle Inspections.",
+  "heading": "Brake Repair and Service in Alexandria, VA",
+  "intro": "Your brakes are responsible for bringing your vehicle to a safe and controlled stop. If you're experiencing any changes in your braking performance—like squeaking, grinding, or a soft pedal—don't ignore them. Contact the ASE-certified professionals at Duke Auto Repair in Alexandria, VA.",
+  "image": "/images/about/brake-tech.jpg",
+  "imageAlt": "ASE mechanic performing brake repair and rotor inspection in Alexandria VA",
+  "imagePosition": "center 45%",
+  "gallery": [
+    {
+      "src": "/images/services/brake-pad-gauge.jpg",
+      "alt": "Technician measuring brake pad wear thickness against a brake rotor and caliper at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/brake-caliper-inspection.jpg",
+      "alt": "Mechanic inspecting a disc brake caliper and rotor assembly on a lifted vehicle at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/shop/brake-caliper.jpg",
+      "alt": "Close-up of a technician measuring brake pad wear at the caliper"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Brake Inspections & DVIs",
+      "body": "The Duke Auto Repair team will perform a Digital Vehicle Inspection (DVI) on all the major components of your vehicle's brake system. We send photos of your brake pad thickness directly to your phone to provide a clear, honest, and transparent evaluation before quoting any work."
+    },
+    {
+      "title": "Brake Pad & Rotor Repairs",
+      "body": "If you feel a pulsing sensation in the brake pedal, hear a grinding sound, or notice visible brake dust, it is time for a repair. From simple ceramic brake pad changes to full rotor replacements and ABS diagnostics, our technicians have you covered."
+    },
+    {
+      "title": "Brake Service Near Me",
+      "body": "When your car needs brake service or repairs in Alexandria, VA, there is one locally owned shop that stands out as the best: Duke Auto Repair. We gladly accept appointments online and walk-ins. Visit us at 5220 Duke St, Alexandria, VA 22304."
+    }
+  ],
+  "banner": "Stop Safely with Duke Auto Repair – Reliable Brake Service on Duke St."
+}

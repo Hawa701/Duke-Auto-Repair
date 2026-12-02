@@ -1,0 +1,48 @@
+{
+  "slug": "cooling-system-repair",
+  "order": 80,
+  "group": "repairs",
+  "name": "Cooling System",
+  "summary": "Overheating, coolant leaks, radiators, and water pumps.",
+  "icon": "fluids",
+  "metaTitle": "Cooling System Repair in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Engine overheating or coolant leaking? Get expert radiator, water pump, thermostat & cooling system repair at Duke Auto Repair in Alexandria, VA.",
+  "heading": "Cooling System Repair in Alexandria, VA",
+  "intro": "Is your car overheating? Have you noticed coolant leaking underneath your vehicle or your temperature gauge rising higher than normal? Cooling system problems can lead to serious and expensive engine damage if left untreated. At Duke Auto Repair (5220 Duke St, Alexandria, VA), our ASE-certified technicians diagnose and repair cooling system problems—backed by a photo-based Digital Vehicle Inspection and 790+ 5-star local reviews—to keep your engine running at the proper temperature.",
+  "image": "/images/services/cooling-flush.jpg",
+  "imageAlt": "ASE-certified technician performing a coolant flush and cooling system pressure test on a Porsche at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 45%",
+  "gallery": [
+    {
+      "src": "/images/services/cooling-hoses.jpg",
+      "alt": "Mechanic inspecting radiator hoses and diagnosing a vehicle cooling system at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/cooling-pressure-test.jpg",
+      "alt": "Cooling system pressure testing and antifreeze inspection equipment connected to an engine at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/cooling-exchange-lines.jpg",
+      "alt": "Technician connecting coolant exchange lines during radiator and antifreeze service at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Signs Your Cooling System Needs Repair",
+      "body": "Engine overheating, coolant leaking underneath your car, temperature gauge reading higher than normal, low coolant warning light, a sweet smell coming from the engine, steam coming from under the hood, or coolant levels constantly dropping."
+    },
+    {
+      "title": "Our Car Cooling System Services",
+      "body": "Radiator repair and replacement, water pump replacement, thermostat replacement, coolant leak diagnosis, cooling system pressure testing, coolant flush and antifreeze freeze protection replacement, radiator hose replacement, and cooling fan diagnosis and repair."
+    },
+    {
+      "title": "Prevent Costly Engine Damage",
+      "body": "Our technicians identify the exact source of the leak or overheating issue with zero guesswork and recommend only the repairs needed to protect your engine."
+    },
+    {
+      "title": "Cooling System Repair Near Me",
+      "body": "If your engine is overheating, pull over safely and turn it off—continuing to drive can cause severe engine damage. Duke Auto Repair proudly serves drivers in Alexandria, Springfield, Kingstowne, Franconia, and surrounding Northern Virginia communities. Call (703) 212-0608 or schedule your cooling system service online today!"
+    }
+  ],
+  "banner": "Stop Overheating – Cooling System Repair at Duke Auto Repair."
+}

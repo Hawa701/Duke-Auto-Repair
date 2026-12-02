@@ -1,0 +1,44 @@
+{
+  "slug": "auto-electrical-repair",
+  "order": 140,
+  "group": "repairs",
+  "name": "Auto Electrical Service",
+  "summary": "Battery, alternator, starter, and wiring repairs.",
+  "icon": "battery",
+  "metaTitle": "Auto Electrical Repair in Alexandria, VA | Duke Auto",
+  "metaDescription": "Expert auto electrical service in Alexandria, VA. We diagnose and repair alternators, dead batteries, starters, and complex wiring issues.",
+  "heading": "Auto Electrical Repair and Diagnostics in Alexandria, VA",
+  "intro": "Modern vehicles are essentially rolling computers, relying heavily on complex electrical systems. If your car won't start, your battery keeps dying, or you are experiencing electrical glitches, the diagnostic experts at Duke Auto Repair are fully equipped to find the root cause.",
+  "image": "/images/shop/battery-test.jpg",
+  "imageAlt": "Mechanic testing car battery and electrical system in Alexandria VA",
+  "imagePosition": "center 50%",
+  "gallery": [
+    {
+      "src": "/images/services/electrical-multimeter.jpg",
+      "alt": "Mechanic using a handheld digital multimeter and battery tester during auto electrical diagnostics at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/electrical-battery-test.jpg",
+      "alt": "ASE-certified technician testing a vehicle battery, alternator, and charging system under the hood at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/electrical-diagnostics.jpg",
+      "alt": "Technician performing auto electrical and battery system testing with diagnostic equipment at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Battery, Alternator & Starter Diagnostics",
+      "body": "A dead car doesn't always mean a dead battery. Our mechanics use state-of-the-art computerized diagnostic equipment to accurately test your battery, alternator, and starter so you don't waste money replacing parts that aren't broken."
+    },
+    {
+      "title": "Complex Wiring & Electrical Repairs",
+      "body": "From blown fuses and failing sensors to damaged wiring harnesses, our ASE-certified mechanics can track down parasitic draws and electrical shorts in both domestic and Asian imported vehicles."
+    },
+    {
+      "title": "Auto Electrical Repair Near Me",
+      "body": "For accurate and transparent auto electrical service in Alexandria, VA, rely on Duke Auto Repair. We gladly accept appointments online and walk-ins at 5220 Duke St, Alexandria, VA 22304."
+    }
+  ],
+  "banner": "Electrical Problems Solved – Visit Duke Auto Repair."
+}

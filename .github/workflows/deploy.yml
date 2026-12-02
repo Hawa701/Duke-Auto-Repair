@@ -131,17 +131,7 @@ jobs:
             echo "::warning::SG_ADMIN_PATH secret missing, so the admin wasn't uploaded."
           fi
 
-          # SiteGround's server cache (x-proxy-cache) keeps serving the old
-          # pages until it's flushed. Same request as Site Tools > Speed >
-          # Caching > Flush, sent from the server itself.
-          echo "Clearing SiteGround's page cache..."
-          for domain in www.dukeautorepair.com dukeautorepair.com admin.dukeautorepair.com; do
-            code=$($ssh_cmd "$user@$host" \
-              "curl -s -o /dev/null -w '%{http_code}' --insecure -X PURGE 'https://$domain/*'" || echo failed)
-            echo "  $domain: $code"
-            [ "$code" = 200 ] || echo "::warning::Couldn't clear the cache for $domain ($code). Flush it in Site Tools > Speed > Caching."
-          done
+          # SiteGround's page cache keeps pages for up to 5 minutes (set in
+          # public/.htaccess), so the update shows within 5 minutes.
+          echo "::notice::Uploaded. Changes show on the site within 5 minutes (SiteGround page cache)."
 
-      - name: Done
-        if: env.SG_SSH_KEY != ''
-        run: echo "::notice::Live at https://www.dukeautorepair.com (admin at https://admin.dukeautorepair.com)"

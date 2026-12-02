@@ -50,3 +50,13 @@ ErrorDocument 404 /404.html
   # Makes the shop no longer lists go to the Vehicles page.
   RewriteRule ^vehicles/(subaru|kia|acura|mazda|gmc|cadillac|dodge|ram|chrysler)/?$ /vehicles/ [R=301,L]
 </IfModule>
+
+# SiteGround's page cache keeps a page for 12 hours unless told otherwise,
+# which hid new deploys. Pages (and Next.js's page data files) are kept for
+# 5 minutes instead, so an update shows within 5 minutes without flushing.
+# Files in _next/static have unique names per build and stay cacheable.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>

@@ -274,6 +274,10 @@ async function checkCoupons() {
   const file = path.join(ROOT, "public", "coupon-offers.json");
   const data = await readJson(file);
   if (!data) return;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  for (const key of ["senderEmail", "shopCopyEmail"]) {
+    if (!EMAIL.test(data[key] ?? "")) problem(file, `${key} "${data[key] ?? ""}" isn't an email address`);
+  }
   const codes = new Set();
   for (const [index, coupon] of (data.coupons ?? []).entries()) {
     const where = `coupon ${index + 1} (${coupon.title ?? "untitled"})`;

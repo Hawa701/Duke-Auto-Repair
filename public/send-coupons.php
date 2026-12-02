@@ -11,10 +11,10 @@
  * public/coupon-offers.json), so the email always matches the website.
  */
 
-const COUPON_FROM      = 'service@dukeautorepair.com';
+// Sender and the shop's copy are set in coupon-offers.json (senderEmail,
+// shopCopyEmail), edited in the admin under Coupons. These are the fallbacks.
+const DEFAULT_FROM     = 'info@dukeautorepair.com';
 const COUPON_FROM_NAME = 'Duke Auto Repair & Service';
-// The shop's lead inbox: gets a blind copy of every voucher sent.
-const LEAD_BCC         = 'service@dukeautorepair.com';
 const SITE_URL         = 'https://www.dukeautorepair.com';
 // Main ShopGenie booking link (business.bookingUrl in lib/business.ts).
 const BOOKING_URL      = 'https://booking.shopgenie.io/?r=23ldgo';
@@ -116,6 +116,15 @@ $offers = json_decode((string) @file_get_contents(__DIR__ . '/coupon-offers.json
 if (!is_array($offers) || !isset($offers['coupons']) || !is_array($offers['coupons'])) {
     finish(false, 'Coupons are unavailable right now.', 500);
 }
+// The sender must be a mailbox on this SiteGround account.
+$emailSetting = function (string $key) use ($offers): string {
+    $value = trim((string) ($offers[$key] ?? ''));
+    return filter_var($value, FILTER_VALIDATE_EMAIL) ? $value : DEFAULT_FROM;
+};
+define('COUPON_FROM', $emailSetting('senderEmail'));
+// The shop's lead inbox: gets a blind copy of every voucher sent.
+define('LEAD_BCC', $emailSetting('shopCopyEmail'));
+
 $byCode = [];
 foreach ($offers['coupons'] as $offer) {
     $byCode[strtoupper((string) $offer['code'])] = $offer;

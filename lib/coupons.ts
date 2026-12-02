@@ -37,6 +37,9 @@ export type Coupon = {
 
 export const coupons = data.coupons as Coupon[];
 
+/** The address coupon emails come from (set in the admin under Coupons). */
+export const couponSenderEmail = data.senderEmail;
+
 export const couponGroups: {
   id: CouponGroup;
   title: string;

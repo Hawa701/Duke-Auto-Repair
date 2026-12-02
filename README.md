@@ -174,11 +174,11 @@ Test the deployment on a temporary or test domain first, including direct visits
 ### Coupon funnel
 
 1. **/promotions/** shows the 7 coupons (2 winter specials and 2 winter driving & inspection specials, all red; 3 first-visit/everyday coupons in yellow). "Claim Coupon" opens one pop-up form with that coupon already ticked; visitors can tick more. It asks for name, email and phone (required), with an optional vehicle, and sends any `utm_*` tags from the landing URL (e.g. `/promotions/?utm_campaign=winter`).
-2. The form posts to **public/send-coupons.php**, which emails the voucher (subject "Your Duke Auto Repair Coupons Inside!") from `service@dukeautorepair.com` with a blind copy to the shop (`LEAD_BCC`). The shop's copy carries `X-Duke-Coupons` and `X-Duke-Lead-Source` headers for inbox rules. It is rate-limited per visitor and per email address and has the same spam traps as the quote form.
+2. The form posts to **public/send-coupons.php**, which emails the voucher (subject "Your Duke Auto Repair Coupons Inside!") from the sender address set in the admin under Coupons (`senderEmail` in `public/coupon-offers.json`, currently info@dukeautorepair.com), with a blind copy to the shop (`shopCopyEmail`). The shop's copy carries `X-Duke-Coupons` and `X-Duke-Lead-Source` headers for inbox rules. It is rate-limited per visitor and per email address and has the same spam traps as the quote form.
 3. The visitor lands on **/thank-you-coupons/?c=CODE,CODE** with only the coupons they chose, their promo codes, the ShopGenie booking instructions, a "Schedule Your Appointment Now" button, and a "Print Your Coupon" button under each card that prints just that card. If the email fails they still get this page, with a note to print or screenshot.
 4. GTM receives `coupon_claim` and `coupon_thank_you` events for tracking.
 
-`service@dukeautorepair.com` must be a mailbox (or alias) on the SiteGround account so its mail server accepts it as the sender. The thank-you page's hero banner is the client's artwork in `public/images/promotions/` (set in `banner` in `app/thank-you-coupons/page.tsx`). Emails only send on the PHP host, not under `npm run dev`.
+The sender address must be a mailbox (or alias) on the SiteGround account so its mail server accepts it as the sender. The thank-you page's hero banner is the client's artwork in `public/images/promotions/` (set in `banner` in `app/thank-you-coupons/page.tsx`). Emails only send on the PHP host, not under `npm run dev`.
 
 ### Current demo behavior
 

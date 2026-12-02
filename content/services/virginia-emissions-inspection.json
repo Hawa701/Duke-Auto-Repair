@@ -1,0 +1,47 @@
+{
+  "slug": "virginia-emissions-inspection",
+  "order": 40,
+  "group": "inspection",
+  "name": "Virginia Emissions Inspection",
+  "summary": "Certified emissions testing with results sent to the DMV.",
+  "icon": "diagnostics",
+  "metaTitle": "Virginia Emissions Inspection Near Me in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Need a Virginia emissions inspection near me in Alexandria, VA? Visit Duke Auto Repair at 5220 Duke St for fast, certified emissions testing with instant DMV reporting.",
+  "heading": "Virginia Emissions Inspection in Alexandria, VA",
+  "intro": "Renew your Virginia DMV registration without the hassle at Duke Auto Repair, a certified Virginia emissions inspection station in Alexandria. Our certified inspectors provide fast, accurate emissions testing and transmit your passing results directly to the Virginia DMV.",
+  "image": "/images/services/emissions-station.jpg",
+  "imageAlt": "Certified Virginia emissions inspector operating the computerized emissions testing station for DMV registration renewal at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 45%",
+  "logos": [
+    "air-check"
+  ],
+  "gallery": [
+    {
+      "src": "/images/services/emissions-paperwork.jpg",
+      "alt": "Certified Virginia emissions inspector reviewing vehicle test paperwork at the emissions testing computer station at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/emissions-station-2.jpg",
+      "alt": "Certified Virginia emissions inspector running a computerized emissions test for DMV registration renewal at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Certified Virginia Emissions Testing in Northern Virginia",
+      "body": "In Northern Virginia, most gasoline- and diesel-powered vehicles are required to pass a Virginia emissions inspection every two years before the owner can renew their registration with the DMV. Vehicles garaged or registered in Alexandria, Arlington, Fairfax, Falls Church, Loudoun, Manassas, Manassas Park, Prince William, or Stafford must complete this biennial testing unless exempt under state rules for newer model years, electric vehicles, or qualified hybrids."
+    },
+    {
+      "title": "Modern OBD2 and Tailpipe Emissions Testing",
+      "body": "Depending on your vehicle's model year, weight, and fuel system, our certified technicians perform the exact testing procedure required for your vehicle. For most 1996 and newer gasoline vehicles and 1997 and newer light-duty diesels, we connect directly to your vehicle's On-Board Diagnostics (OBD2) port to verify emissions readiness monitors and check for stored fault codes. For older model vehicles, we conduct tailpipe exhaust testing alongside a visual inspection of factory emissions controls and fuel cap seals."
+    },
+    {
+      "title": "Check Engine Light Diagnostics and Emissions Repairs",
+      "body": "An illuminated Check Engine Light will result in an automatic Virginia emissions inspection failure. If your vehicle fails due to an active trouble code, faulty oxygen sensor, EVAP leak, or catalytic converter issue, our ASE-certified diagnostic technicians can pinpoint the exact root cause, perform certified emissions repairs on-site, and get your vehicle re-tested so you pass smoothly."
+    },
+    {
+      "title": "Virginia Emissions Inspection Near Me in Alexandria, VA",
+      "body": "When you need a fast Virginia emissions inspection near me for your DMV registration renewal, Duke Auto Repair is a certified emissions testing station right here in Alexandria. Located at 5220 Duke St near Old Town Alexandria, Landmark, Arlington, and Springfield, our certified team completes your emissions test quickly and sends your passing results straight to the Virginia DMV."
+    }
+  ],
+  "banner": "Pass Your Emissions Test – Certified Testing at Duke Auto Repair."
+}

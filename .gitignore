@@ -43,3 +43,6 @@ next-env.d.ts
 
 # deploy bundle
 /out.zip
+
+# built from content/ by scripts/build-content.mjs
+/lib/generated/

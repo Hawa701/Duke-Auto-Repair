@@ -1,0 +1,47 @@
+{
+  "slug": "virginia-safety-inspection",
+  "order": 30,
+  "group": "inspection",
+  "name": "Virginia Safety Inspection",
+  "summary": "Annual Virginia State Safety Inspections, walk-ins welcome.",
+  "icon": "inspection",
+  "metaTitle": "Virginia State Safety Inspection in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Need your annual Virginia State Safety Inspection in Alexandria, VA? Visit Duke Auto Repair at 5220 Duke St for fast, certified state inspections. Walk-ins welcome!",
+  "heading": "Virginia State Safety Inspection in Alexandria, VA",
+  "intro": "Keep your vehicle road-legal and your family safe with a fast, certified annual Virginia State Safety Inspection at Duke Auto Repair. Conveniently located on Duke Street in Alexandria, our state-certified inspectors welcome walk-ins and complete thorough inspections without unnecessary delays.",
+  "image": "/images/services/safety-inspection-decal.jpg",
+  "imageAlt": "Certified Virginia state inspector checking vehicle safety systems and windshield inspection decal at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 40%",
+  "logos": [
+    "va-safety"
+  ],
+  "gallery": [
+    {
+      "src": "/images/services/safety-inspection-brake-gauge.jpg",
+      "alt": "ASE-certified technician measuring brake pad wear thickness during a Virginia State Safety Inspection at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/safety-inspection-windshield.jpg",
+      "alt": "Certified Virginia state inspector checking the windshield inspection decal during a safety inspection at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Certified Annual Virginia State Safety Inspections",
+      "body": "All vehicles registered in Virginia must undergo an annual Virginia State Safety Inspection and display a valid inspection decal on the lower-left corner of the windshield, with the exception of vehicles registered with antique plates. At Duke Auto Repair, our licensed state inspectors follow every official Virginia State Police guideline to ensure your car, SUV, or light truck meets state safety standards."
+    },
+    {
+      "title": "Comprehensive Brake, Tire, and Steering Checks",
+      "body": "During your official safety inspection, our certified inspectors thoroughly evaluate all critical mechanical and safety components on your vehicle. We inspect brake pad thickness, rotor condition, parking brake operation, and hydraulic brake lines alongside tire tread depth, sidewall condition, and wheel lug integrity. We also examine key steering and suspension components—including ball joints, tie rods, control arms, shocks, and struts—to ensure predictable handling on Northern Virginia roads."
+    },
+    {
+      "title": "Visibility, Lighting, and Occupant Safety Verification",
+      "body": "Beyond mechanical systems, your Virginia State Safety Inspection covers every component that protects visibility and occupant safety. Our team verifies proper headlight aim and output, brake lights, turn signals, hazard lights, and dashboard warning indicators. We also check windshield glass for cracks or chips in the driver's line of sight, test wiper blades and washer fluid systems, and inspect mirrors, seatbelts, horn operation, and exhaust integrity."
+    },
+    {
+      "title": "Virginia Inspection Near Me in Alexandria, VA",
+      "body": "If you are searching for a reliable Virginia inspection near me in Alexandria or across Northern Virginia, Duke Auto Repair makes your annual state safety inspection fast and hassle-free. Conveniently located at 5220 Duke St in Alexandria—just minutes from Old Town Alexandria, Landmark, Eisenhower Valley, and I-395—our certified inspectors welcome walk-ins and get you back on the road quickly."
+    }
+  ],
+  "banner": "Fast, Certified Virginia Safety Inspections – Walk-ins Welcome!"
+}

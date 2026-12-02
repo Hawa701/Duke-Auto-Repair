@@ -1,0 +1,44 @@
+{
+  "slug": "car-ac-repair",
+  "order": 70,
+  "group": "repairs",
+  "name": "Auto Air Conditioning Repair",
+  "summary": "A/C diagnostics, leak detection, and refrigerant recharge.",
+  "icon": "air-conditioning",
+  "metaTitle": "Auto Air Conditioning Repair in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Car AC blowing warm air? Get expert auto A/C recharge, compressor & refrigerant leak repair at Duke Auto Repair in Alexandria, VA.",
+  "heading": "Auto Air Conditioning Repair in Alexandria, VA",
+  "intro": "Is your car’s air conditioning blowing warm air, cycling on and off, or struggling to cool the cabin? Whether it’s summer heat or clearing humid windshield condensation, a properly working A/C system keeps your drive comfortable year-round. At Duke Auto Repair (5220 Duke St, Alexandria, VA), our ASE-certified technicians perform complete automotive A/C diagnostics, refrigerant recharges, and component repairs for all domestic, Asian, and European vehicles.",
+  "image": "/images/services/ac-pressure-test.jpg",
+  "imageAlt": "Technician testing automotive air conditioning pressure and refrigerant levels at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 50%",
+  "gallery": [
+    {
+      "src": "/images/services/ac-recharge.jpg",
+      "alt": "Technician connecting an A/C recharge machine to check refrigerant pressure at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/ac-service-bay.jpg",
+      "alt": "Technicians performing auto air conditioning service in the service bay at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Signs Your Auto A/C Needs Repair",
+      "body": "Air conditioning blowing warm or weak air, A/C cooling intermittently, unusual rattling or squealing noises when turning the A/C on, musty odors from the vents, or visible refrigerant/compressor leaks."
+    },
+    {
+      "title": "Our Auto Air Conditioning Services",
+      "body": "Complete A/C system performance & pressure testing, R-134a and R-1234yf refrigerant evacuation and recharge, UV dye & electronic refrigerant leak detection, A/C compressor and clutch replacement, condenser and evaporator repair, expansion valve/orifice tube replacement, and cabin air filter replacement."
+    },
+    {
+      "title": "Precision Diagnostics & Transparent Pricing",
+      "body": "We pinpoint leaks and pressure drops accurately the first time—sharing a photo-backed Digital Vehicle Inspection so you approve every repair with complete confidence."
+    },
+    {
+      "title": "Auto A/C Repair Near Me",
+      "body": "Get fast, reliable cabin comfort back at Duke Auto Repair & Service. Proudly serving Alexandria (22304 & 22312), Springfield, Kingstowne, Franconia, and Northern Virginia—call (703) 212-0608 or schedule your auto A/C service online today!"
+    }
+  ],
+  "banner": "Beat the Heat – Expert Auto A/C Repair at Duke Auto Repair."
+}

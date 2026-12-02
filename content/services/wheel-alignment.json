@@ -1,0 +1,56 @@
+{
+  "slug": "wheel-alignment",
+  "order": 50,
+  "group": "maintenance",
+  "name": "Wheel Alignment",
+  "summary": "Computerized four-wheel laser alignment.",
+  "icon": "alignment",
+  "metaTitle": "Wheel Alignment in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Is your car pulling to one side or wearing tires unevenly? Get professional four-wheel alignment at Duke Auto Repair in Alexandria, VA. Schedule today.",
+  "heading": "Wheel Alignment in Alexandria, VA",
+  "intro": "Does your car pull to one side? Is your steering wheel crooked when driving straight? Have you noticed uneven tire wear? These are common signs that your vehicle needs a wheel alignment. At Duke Auto Repair, we use advanced wheel alignment equipment to restore your vehicle’s handling, stability, and driving comfort—and we recommend checking your alignment annually, when purchasing new tires, or after hitting a significant pothole or curb.",
+  "image": "/images/services/alignment-laser.jpg",
+  "imageAlt": "Computerized four-wheel laser alignment service on a vehicle at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 45%",
+  "gallery": [
+    {
+      "src": "/images/services/alignment-check.jpg",
+      "alt": "ASE-certified technician performing a precision four-wheel alignment check at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/alignment-wheel-clamp.jpg",
+      "alt": "Four-wheel alignment clamp mounted on a wheel during a precision alignment check at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/alignment-rack.jpg",
+      "alt": "Vehicle on the computerized alignment rack during a four-wheel alignment at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/alignment-target.jpg",
+      "alt": "Alignment target mounted on a wheel for computerized four-wheel alignment at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/alignment-target-2.jpg",
+      "alt": "Close-up of a laser alignment target on a tire during a precision wheel alignment at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Laser Wheel Alignment",
+      "body": "Potholes and curbs can easily knock your vehicle out of alignment. We use precision laser alignment technology to inspect your steering and suspension components and adjust your vehicle's alignment back to factory specifications, preventing premature tire wear and improving fuel efficiency."
+    },
+    {
+      "title": "Signs You Need a Wheel Alignment",
+      "body": "If your car pulls to the left or right, your steering wheel is off-center, your tires are wearing unevenly, or your vehicle feels unstable while driving, visit our ASE-certified technicians at 5220 Duke St, Alexandria, VA 22304."
+    },
+    {
+      "title": "Benefits of Proper Wheel Alignment",
+      "body": "Regular four-wheel alignment extends tire life, improves steering and handling, helps boost fuel efficiency, reduces unnecessary suspension wear, and delivers a smoother, more comfortable drive."
+    },
+    {
+      "title": "Wheel Alignment Near Me",
+      "body": "Duke Auto Repair proudly serves Alexandria, Springfield, Kingstowne, Franconia, and surrounding Northern Virginia communities. Call (703) 212-0608 or schedule your wheel alignment online today!"
+    }
+  ],
+  "banner": "Drive Straight Again – Precision Wheel Alignment at Duke Auto Repair."
+}

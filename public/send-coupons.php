@@ -201,7 +201,7 @@ $text = [
 ];
 foreach ($chosen as $code => $offer) {
     $text[] = "{$offer['value']} — {$offer['title']} (Code: {$code})";
-    $text[] = $offer['expires'] ? "Expires {$offer['expires']}" : 'No expiration';
+    $text[] = !empty($offer['expires']) ? "Expires {$offer['expires']}" : 'No expiration';
     $text[] = 'How to book: ' . $offer['booking'];
     $text[] = $offer['terms'] . ' One coupon per visit.';
     $text[] = '';
@@ -235,7 +235,7 @@ foreach ($chosen as $code => $offer) {
     $holiday = in_array($offer['group'] ?? '', ['winter', 'winter-driving'], true);
     $head    = $holiday ? $red : $yellow;
     $headInk = $holiday ? '#ffffff' : $navy;
-    $expires = $offer['expires'] ? 'Expires ' . h((string) $offer['expires']) : 'No expiration';
+    $expires = !empty($offer['expires']) ? 'Expires ' . h((string) $offer['expires']) : 'No expiration';
     $cards .= '
 <tr><td style="padding:0 0 18px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:3px dashed ' . ($holiday ? '#7d0a0f' : $navy) . ';border-radius:14px;border-collapse:separate;overflow:hidden">

@@ -1,0 +1,47 @@
+{
+  "slug": "tire-shop-alexandria",
+  "order": 120,
+  "group": "maintenance",
+  "name": "Tire Sales & Service",
+  "summary": "Tire sales, flat repairs, mounting, and balancing.",
+  "icon": "tire",
+  "metaTitle": "Tire Shop & Tire Sales in Alexandria, VA | Duke Auto",
+  "metaDescription": "Looking for a trusted tire shop in Alexandria, VA? Duke Auto Repair offers tire sales, patching, and mounting for all major brands.",
+  "heading": "Tire Shop and Tire Repair in Alexandria, VA",
+  "intro": "Your tires are the only point of contact between your vehicle and the road. Uneven wear, vibrations, or a flat tire require immediate attention to keep you safe. Duke Auto Repair provides comprehensive tire sales, patching, mounting, and balancing for all major brands.",
+  "image": "/images/services/tire-balancing.jpg",
+  "imageAlt": "Mechanic mounting and balancing a vehicle tire on a computerized balancing machine at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 50%",
+  "gallery": [
+    {
+      "src": "/images/services/tire-mounting.jpg",
+      "alt": "ASE-certified technician mounting a tire and alloy wheel onto a computerized wheel balancer at Duke Auto Repair in Alexandria, VA",
+      "position": "center 55%"
+    },
+    {
+      "src": "/images/services/tire-balancer-spin.jpg",
+      "alt": "Computerized wheel balancing machine spinning a tire with the safety hood closed at Duke Auto Repair in Alexandria, VA",
+      "position": "center 55%"
+    },
+    {
+      "src": "/images/services/tire-balancer-screen.jpg",
+      "alt": "CEMB computerized wheel balancing machine screen showing balanced tire and rim readings at Duke Auto Repair in Alexandria, VA",
+      "position": "center 60%"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Tire Sales & Installation",
+      "body": "We offer a wide selection of premium and budget-friendly tires tailored to your vehicle. Our ASE-certified professionals will help you choose the right tires and mount them perfectly using state-of-the-art equipment."
+    },
+    {
+      "title": "Flat Tire Repair & Balancing",
+      "body": "Don't let a slow leak ruin your day. We perform safe, permanent plug-and-patch flat repairs and precision wheel balancing to eliminate steering wheel vibrations."
+    },
+    {
+      "title": "Tire Shop Near Me",
+      "body": "When you need new tires or a quick flat repair in Alexandria, VA, look no further than Duke Auto Repair. Stop by our 10-bay facility at 5220 Duke St, Alexandria, VA 22304."
+    }
+  ],
+  "banner": "New Tires and Flat Repairs – Roll In to Duke Auto Repair."
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "check-engine-light-diagnostic",
+  "order": 20,
+  "group": "inspection",
+  "name": "Engine & Diagnostics",
+  "summary": "Check engine light diagnostics and major engine repair.",
+  "icon": "diagnostics",
+  "metaTitle": "Check Engine Light Diagnostic Alexandria, VA | Duke Auto",
+  "metaDescription": "Get an accurate check engine light diagnostic in Alexandria, VA. Our ASE-certified experts use OBD-II scanners to pinpoint issues without guesswork.",
+  "heading": "Engine Diagnostics and Repair in Alexandria, VA",
+  "intro": "A glowing check engine light is your vehicle's way of asking for help. Don't rely on parts stores that just pull codes and guess at the problem. Trust the ASE-certified diagnostic experts at Duke Auto Repair for accurate, transparent engine repair in Alexandria, VA.",
+  "image": "/images/services/obd2-scanner.jpg",
+  "imageAlt": "OBD2 computer diagnostic scanner connected to a vehicle steering wheel during engine diagnostics and check engine light testing at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 50%",
+  "gallery": [
+    {
+      "src": "/images/about/diagnostics-portrait.jpg",
+      "alt": "Technician using a diagnostic scan tool beside an open engine bay at Duke Auto Repair in Alexandria, VA",
+      "position": "center 35%"
+    },
+    {
+      "src": "/images/services/obd2-scanner.jpg",
+      "alt": "OBD2 computer diagnostic scanner connected to a vehicle steering wheel during engine diagnostics and check engine light testing at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Check Engine Light Diagnostics",
+      "body": "Our mechanics use state-of-the-art computerized OBD-II diagnostic equipment to pinpoint the exact root cause of your engine's performance issues. We test the sensors, wiring, and computer modules so you don't waste money replacing parts that aren't broken."
+    },
+    {
+      "title": "Major Engine Repairs",
+      "body": "From minor coolant leaks and overheating issues to complete engine rebuilds and replacements, our highly trained technicians are equipped to handle complex internal engine repairs for both domestic and Asian imported vehicles."
+    },
+    {
+      "title": "Auto Diagnostics Near Me",
+      "body": "When you need accurate engine diagnostics in Alexandria, VA, look no further than Duke Auto Repair. Stop by 5220 Duke St, Alexandria, VA 22304, and let our experts find the problem right the first time."
+    }
+  ],
+  "banner": "Keep Your Engine Running Strong – Expert Diagnostics at Duke Auto Repair."
+}

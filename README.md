@@ -83,18 +83,22 @@ Files in `public/` are served from the site root: `public/images/about/lounge.jp
 
 ## Updating the site
 
+Most content is edited in the **website admin at https://admin.dukeautorepair.com** (opening hours, phone, coupons, service pages, Car Tips articles). Saving there deploys the site automatically. See [docs/ADMIN.md](docs/ADMIN.md) for the admin, sign-in and the one-time deploy setup.
+
 | Change | Where to work |
 | --- | --- |
-| Business name, address, phone, booking URL and map links | [lib/business.ts](lib/business.ts) |
+| Hours, phone, email, labor rate, booking URL, warranty wording, backup Google rating | Admin, or [content/business.json](content/business.json) |
+| Business name, address and map links | [lib/business.ts](lib/business.ts) |
 | Shopgenie chat script, customer portal link, quote form endpoint (hidden while empty) | `integrations` in [lib/business.ts](lib/business.ts) |
-| Service page copy, photos and overview groups | [lib/services.ts](lib/services.ts) |
+| Service page copy, photos, menu order and group | Admin, or [content/services/](content/services) |
+| Services overview groups (titles, photos) | [lib/services.ts](lib/services.ts) |
 | Vehicle brand pages | [lib/vehicles.ts](lib/vehicles.ts) |
-| Car Tips articles (titles without copy show as "Coming soon") | [lib/articles.ts](lib/articles.ts) |
+| Car Tips articles (titles without copy show as "Coming soon") | Admin, or [content/articles/](content/articles) |
 | Shared service/vehicle page layout | [components/silo-page.tsx](components/silo-page.tsx) |
-| Coupon offers, promo codes, expiry dates and booking links (website and email) | [public/coupon-offers.json](public/coupon-offers.json) |
+| Coupon offers, promo codes, expiry dates and booking links (website and email) | Admin, or [public/coupon-offers.json](public/coupon-offers.json) |
 | Coupon email sender, BCC lead inbox and email layout | [public/send-coupons.php](public/send-coupons.php) |
 | Main menu items | [lib/navigation.ts](lib/navigation.ts) |
-| Featured customer review, displayed rating and review topics | [lib/customer-reviews.ts](lib/customer-reviews.ts) |
+| Featured customer review and review topics | [lib/customer-reviews.ts](lib/customer-reviews.ts) |
 | Customer review cards (real Google reviews only) | [lib/customer-reviews.ts](lib/customer-reviews.ts) |
 | Navigation and footer | [components/site-navigation.tsx](components/site-navigation.tsx), [components/footer.tsx](components/footer.tsx) |
 | Shared page headings and breadcrumbs | [components/page-header.tsx](components/page-header.tsx) |
@@ -103,10 +107,9 @@ Files in `public/` are served from the site root: `public/images/about/lounge.jp
 
 ### Adding a service
 
-1. Add the service, with its copy, to `services` in `lib/services.ts`. Its page, menu entry, footer link and sidebar links are generated from that list.
-2. Add it to a group in the same file so it appears on the Services overview, and add a short blurb in `components/home/services.tsx` for the home carousel.
-3. Add the new route to `ROUTES` in `scripts/check-site.py`, then run the checks below.
-4. If a public URL is retired or renamed, add a redirect to `public/.htaccess`.
+1. In the admin, **Service pages → New Service page** (or add a file to `content/services/`). Its page, menu entry, footer link, sidebar links, Services overview entry (by its group) and page check are generated from it.
+2. Optional: a shorter blurb for the home carousel in `components/home/services.tsx` (otherwise its one-line summary is used).
+3. If a public URL is retired or renamed, add a redirect to `public/.htaccess`.
 
 See [service content sources](docs/service-content-sources.md) for the background research. Confirm service claims with the shop when changing customer-facing copy.
 
@@ -145,6 +148,8 @@ python scripts/check-site.py http://localhost:3001
 The script covers all 41 pages and confirms removed routes return 404. Also check mobile, tablet and desktop layouts in a browser, including navigation, keyboard focus, review filters and appointment links.
 
 ## Static build and SiteGround deployment
+
+Deploys are automatic: every push to `main` (a merged pull request or an admin save) is checked, built and uploaded by the **Build and deploy** GitHub Action ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). Setup and troubleshooting: [docs/ADMIN.md](docs/ADMIN.md). The manual steps below still work as a fallback.
 
 ```sh
 npm run build

@@ -1,0 +1,40 @@
+{
+  "slug": "suspension-repair",
+  "order": 100,
+  "group": "repairs",
+  "name": "Suspension & Steering",
+  "summary": "Shock and strut replacement.",
+  "icon": "suspension",
+  "metaTitle": "Suspension Repair & Steering Service Alexandria, VA | Duke",
+  "metaDescription": "Smooth out your ride with expert suspension repair in Alexandria, VA. We replace worn shocks, struts, ball joints & control arms at flat-rate prices.",
+  "heading": "Steering and Suspension Repair in Alexandria, VA",
+  "intro": "Alexandria roads and winter potholes can wreak havoc on your vehicle's undercarriage. If you experience excessive bouncing over bumps, a clunking noise when turning, or a wandering steering wheel, your suspension components require immediate attention.",
+  "image": "/images/services/suspension-coil-strut.jpg",
+  "imageAlt": "ASE-certified technician inspecting and servicing a front coil spring and strut suspension assembly at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 45%",
+  "gallery": [
+    {
+      "src": "/images/services/suspension-wheel-well.jpg",
+      "alt": "Mechanic performing front suspension and steering repair inside a vehicle wheel well at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/suspension-knuckle.jpg",
+      "alt": "Technician inspecting brake, steering knuckle, and suspension components on a lifted car at Duke Auto Repair in Alexandria, VA"
+    },
+    {
+      "src": "/images/services/suspension-undercarriage.jpg",
+      "alt": "Underbody suspension inspection of control arms, bushings, and chassis components at Duke Auto Repair in Alexandria, VA"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Shock & Strut Replacement",
+      "body": "Shocks and struts do more than provide a comfortable ride; they keep your tires planted firmly on the road for safe braking. We inspect for leaking fluid and worn mounts, replacing compromised components to restore your vehicle's factory handling."
+    },
+    {
+      "title": "Suspension Repair Near Me",
+      "body": "For a smooth and safe ride in Alexandria, VA, trust the suspension experts at Duke Auto Repair. Let our ASE-certified mechanics inspect your steering today at 5220 Duke St."
+    }
+  ],
+  "banner": "Restore Your Smooth Ride – Professional Suspension Repair."
+}

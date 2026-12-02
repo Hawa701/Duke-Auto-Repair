@@ -10,7 +10,7 @@ import data from "@/public/coupon-offers.json";
  *    screenshot the coupons they chose, then books in ShopGenie.
  *
  * The offers live in public/coupon-offers.json so the PHP mailer reads the
- * same copy. Edit offers there.
+ * same copy. Edit them in the admin (admin.dukeautorepair.com) or that file.
  */
 export type CouponGroup = "winter" | "winter-driving" | "evergreen";
 

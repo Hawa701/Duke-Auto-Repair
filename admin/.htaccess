@@ -1,0 +1,7 @@
+# admin.dukeautorepair.com: never let SiteGround's page cache (or browsers)
+# keep an old copy of the admin, so a change to it is used straight away.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

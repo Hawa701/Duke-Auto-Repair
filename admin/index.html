@@ -20,7 +20,10 @@
     <script>
       window.CMS_MANUAL_INIT = true;
     </script>
-    <script src="config.js"></script>
+    <!-- ?v= is replaced with the commit on each deploy: SiteGround tells
+         browsers to keep .js files for a year, so a new address is the only
+         way to make them load the new settings. -->
+    <script src="config.js?v=dev"></script>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script>
       CMS.init({ config: window.DUKE_CMS_CONFIG });

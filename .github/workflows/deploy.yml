@@ -124,6 +124,12 @@ jobs:
 
           if [ -n "$admin" ]; then
             echo "Uploading the admin..."
+            # SiteGround serves .js with a 1-year browser cache (its .htaccess
+            # rules don't apply to static files), so give config.js a new
+            # address on every deploy.
+            sed -i "s/config\.js?v=[^\"]*/config.js?v=${GITHUB_SHA::12}/" admin/index.html
+            grep -q "config.js?v=${GITHUB_SHA::12}" admin/index.html \
+              || { echo "::error::Couldn't version config.js in admin/index.html"; exit 1; }
             rsync -rlz --delete --chmod=D755,F644 \
               --filter='P .well-known/' --filter='P cgi-bin/' \
               -e "$ssh_cmd" admin/ "$user@$host:$admin/"

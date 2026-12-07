@@ -21,7 +21,10 @@ window.DUKE_CMS_CONFIG = {
   },
   "site_url": "https://www.dukeautorepair.com",
   "display_url": "https://www.dukeautorepair.com",
-  "logo_url": "https://www.dukeautorepair.com/icon-192.png",
+  "app_title": "Duke Auto CMS",
+  "logo": {
+    "src": "https://admin.dukeautorepair.com/logo.png"
+  },
   "media_folder": "public/images",
   "public_folder": "/images",
   "media_libraries": {

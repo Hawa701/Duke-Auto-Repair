@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Duke Auto Repair – Website Admin</title>
-    <link rel="icon" href="https://www.dukeautorepair.com/favicon-32.png" />
+    <title>Duke Auto CMS</title>
+    <link rel="icon" href="favicon-32.png" />
   </head>
   <body>
     <!--
@@ -24,6 +24,22 @@
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script>
       CMS.init({ config: window.DUKE_CMS_CONFIG });
+
+      // Hide Sveltia's "Sveltia CMS is now available on mobile!" banner by
+      // pressing its own "Later" button as soon as it appears (the CMS then
+      // remembers the choice). There's no setting to turn it off.
+      // (Checked once a second: it shows up after signing in.)
+      const hideMobileBanner = setInterval(() => {
+        for (const button of document.querySelectorAll("button")) {
+          if (button.textContent.trim().toLowerCase() !== "later") continue;
+          const bar = button.parentElement?.parentElement?.parentElement;
+          if (bar && /available on mobile/i.test(bar.textContent)) {
+            button.click();
+            clearInterval(hideMobileBanner);
+            return;
+          }
+        }
+      }, 1000);
     </script>
   </body>
 </html>

@@ -1,5 +1,7 @@
 # admin.dukeautorepair.com: never let SiteGround's page cache (or browsers)
-# keep an old copy of the admin, so a change to it is used straight away.
+# keep an old copy of the admin page, so a change to it is used straight
+# away. (This works for index.html; SiteGround serves .js files itself with a
+# 1-year cache, so the deploy versions config.js instead: see index.html.)
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|js|txt)$">
     Header set Cache-Control "no-cache"

@@ -1,0 +1,33 @@
+{
+  "slug": "toyota-mechanic",
+  "order": 10,
+  "name": "Toyota",
+  "models": [
+    "Camry",
+    "Corolla",
+    "RAV4",
+    "Tacoma"
+  ],
+  "metaTitle": "Toyota Mechanic Near Me | Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Looking for a trusted Toyota mechanic near me in Alexandria, VA? Dealership-level service for Camry, RAV4, Tacoma & Prius at flat-rate prices.",
+  "heading": "Toyota Repair and Service in Alexandria, VA",
+  "intro": "Alexandria drivers rely on Toyotas for their legendary longevity and resale value. Whether you commute daily in a Camry or Corolla, haul the family in a RAV4 or Highlander, or depend on the rugged capability of a Tacoma or 4Runner, Duke Auto Repair is your trusted alternative to the high-priced Toyota dealership.",
+  "image": "/images/services/toyota-rav4-hybrid.jpg",
+  "imageAlt": "Black Toyota RAV4 Hybrid SUV on a service lift during Toyota repair and hybrid maintenance at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 45%",
+  "sections": [
+    {
+      "title": "Trustworthy Toyota Auto Repair",
+      "body": "Our ASE-certified technicians are exceptionally well-versed in the specific needs of the Toyota lineup. We specialize in high-mileage maintenance to push your Toyota past the 200,000-mile mark. From replacing leaking water pumps on older V6 engines to performing routine [brake pad replacements](/brake-repair/), hybrid battery health checks for your Prius, and comprehensive [tire sales and wheel alignments](/wheel-alignment/) for your Tacoma, our team has you covered."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Toyota",
+      "body": "We use high-quality OEM Toyota fluids and premium aftermarket parts to protect your vehicle's warranty. When you bring your Toyota to our repair shop, we provide a transparent, flat-rate itemized estimate before starting any work. We work efficiently to minimize your downtime because we know a dependable vehicle is a priority."
+    },
+    {
+      "title": "Toyota Dashboard Warning Lights & Diagnostics",
+      "body": "When a warning light appears on your Toyota dashboard, prompt [diagnostics](/check-engine-light-diagnostic/) are key. Common Toyota diagnostic codes often stem from faulty EVAP canister valves, mass airflow sensor issues, or oxygen sensor failures. At Duke Auto Repair, we provide Digital Vehicle Inspections (DVI) sent straight to your phone to pinpoint the exact fault."
+    }
+  ],
+  "banner": "Precision Performance – Toyota Care at Duke Auto Repair."
+}

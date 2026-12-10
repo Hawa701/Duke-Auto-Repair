@@ -2,7 +2,7 @@
 
 A responsive website for Duke Auto Repair & Service in Alexandria, Virginia. Visitors can explore services, meet the team, read customer feedback, find contact details, and book appointments through ShopGenie.
 
-The site includes Home, About, Services (15 service pages), Vehicles We Service (17 brand pages), Reviews, Contact, Coupons (with a claim-and-email coupon funnel), Car Tips (with articles) and Request a Quote. It uses local photography and fonts, shared page layouts, and selective entrance animations.
+The site includes Home, About, Services (15 service pages), Vehicles We Service (11 brand pages), Reviews, Contact, Coupons (with a claim-and-email coupon funnel), Car Tips (with articles) and Request a Quote. It uses local photography and fonts, shared page layouts, and selective entrance animations.
 
 ## Tech stack
 
@@ -83,7 +83,7 @@ Files in `public/` are served from the site root: `public/images/about/lounge.jp
 
 ## Updating the site
 
-Most content is edited in the **website admin at https://admin.dukeautorepair.com** (opening hours, phone, coupons, service pages, Car Tips articles). Saving there deploys the site automatically. See [docs/ADMIN.md](docs/ADMIN.md) for the admin, sign-in and the one-time deploy setup.
+Most content is edited in the **website admin at https://admin.dukeautorepair.com** (opening hours, phone, coupons, service pages, vehicle pages, Car Tips articles). Saving there deploys the site automatically. See [docs/ADMIN.md](docs/ADMIN.md) for the admin, sign-in and the one-time deploy setup.
 
 | Change | Where to work |
 | --- | --- |
@@ -92,7 +92,7 @@ Most content is edited in the **website admin at https://admin.dukeautorepair.co
 | Shopgenie chat script, customer portal link, quote form endpoint (hidden while empty) | `integrations` in [lib/business.ts](lib/business.ts) |
 | Service page copy, photos, menu order and group | Admin, or [content/services/](content/services) |
 | Services overview groups (titles, photos) | [lib/services.ts](lib/services.ts) |
-| Vehicle brand pages | [lib/vehicles.ts](lib/vehicles.ts) |
+| Vehicle brand pages: list, models, copy, photo, SEO, menu order | Admin, or [content/vehicles/](content/vehicles) |
 | Car Tips articles (titles without copy show as "Coming soon") | Admin, or [content/articles/](content/articles) |
 | Shared service/vehicle page layout | [components/silo-page.tsx](components/silo-page.tsx) |
 | Coupon offers, promo codes, expiry dates and booking links (website and email) | Admin, or [public/coupon-offers.json](public/coupon-offers.json) |

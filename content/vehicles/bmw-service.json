@@ -1,0 +1,33 @@
+{
+  "slug": "bmw-service",
+  "order": 60,
+  "name": "BMW",
+  "models": [
+    "3 Series",
+    "5 Series",
+    "X3",
+    "X5"
+  ],
+  "metaTitle": "Independent BMW Repair & Service in Alexandria, VA | Duke",
+  "metaDescription": "Skip the dealership waitlist with expert BMW repair in Alexandria, VA. CBS maintenance, VANOS diagnostics & Liqui Moly oil changes for 3/5 Series & X5.",
+  "heading": "BMW Repair and Service in Alexandria, VA",
+  "intro": "Duke Auto Repair provides expert, independent BMW and MINI Cooper service and maintenance in Alexandria, VA. Skip the three-week waitlist at the local dealership. Trust our highly trained mechanics to provide exceptional care for your 3 Series, 5 Series, X3, X5, or MINI.",
+  "image": "/images/shop/bmw-in-bay.jpg",
+  "imageAlt": "European specialist performing BMW repair and diagnostics in Alexandria VA",
+  "imagePosition": "center 50%",
+  "sections": [
+    {
+      "title": "Trustworthy BMW & MINI Auto Repair",
+      "body": "We have a team of technicians exceptionally well-versed in the complexities of German engineering. From strict adherence to BMW's Condition Based Service (CBS) intervals and MINI Cooper [oil change services](/oil-change-service/), to tackling common BMW issues like leaking valve cover gaskets, VANOS system faults, and electronic water pump replacements, we keep your vehicle performing flawlessly."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your BMW",
+      "body": "Our goal is to ensure that every customer receives the high-quality, professional European service they expect from a dealership, combined with the honest, transparent flat-rate pricing of a locally owned shop. We use premium Liqui Moly synthetic oils."
+    },
+    {
+      "title": "BMW Dashboard Warning Lights & Diagnostics",
+      "body": "BMW and MINI vehicles feature complex onboard diagnostic systems. We utilize advanced European [diagnostic equipment](/check-engine-light-diagnostic/) to accurately read system codes and send you full Digital Vehicle Inspection (DVI) reports."
+    }
+  ],
+  "banner": "Precision Performance – BMW Care at Duke Auto Repair."
+}

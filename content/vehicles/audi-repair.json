@@ -1,0 +1,33 @@
+{
+  "slug": "audi-repair",
+  "order": 80,
+  "name": "Audi",
+  "models": [
+    "A4",
+    "A6",
+    "Q5",
+    "Q7"
+  ],
+  "metaTitle": "Audi & European Auto Repair Shop Near Me | Alexandria, VA",
+  "metaDescription": "Trusted Audi & European auto repair shop near me in Alexandria, VA. Quattro diagnostics, DSG transmission fluid flushes & GDI carbon cleaning.",
+  "heading": "Audi Repair and Service in Alexandria, VA",
+  "intro": "You bought an Audi for its precision engineering, responsive quattro all-wheel drive, and sophisticated European luxury. Duke Auto Repair provides expert, independent Audi service in Alexandria as your premier dealership alternative.",
+  "image": "/images/about/alignment-tech.jpg",
+  "imageAlt": "Technician at European auto repair shop servicing Audi Quattro in Alexandria VA",
+  "imagePosition": "65% 50%",
+  "sections": [
+    {
+      "title": "Trustworthy Audi Auto Repair",
+      "body": "We have a complete team of technicians exceptionally well-versed in repairing the European Audi lineup. From routine scheduled maintenance and resolving direct-injection engine carbon buildup, to complex electrical diagnostics and specialized DSG [transmission fluid flushes](/transmission-repair/), we help you take the best care of your vehicle."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Audi",
+      "body": "Our goal is to ensure that every customer receives the high-quality European service they expect from a dealership, without the inflated dealership prices."
+    },
+    {
+      "title": "Audi Dashboard Warning Lights & Diagnostics",
+      "body": "An illuminated EPC (Electronic Power Control) light or Quattro system warning on your Audi requires specialized attention. Our ASE-certified technicians run detailed diagnostic scans and send complete Digital Vehicle Inspections directly to your phone."
+    }
+  ],
+  "banner": "Precision Performance – Audi Care at Duke Auto Repair."
+}

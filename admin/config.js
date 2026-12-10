@@ -500,6 +500,121 @@ window.DUKE_CMS_CONFIG = {
       ]
     },
     {
+      "name": "vehicles",
+      "label": "Vehicles",
+      "label_singular": "Vehicle",
+      "icon": "directions_car",
+      "folder": "content/vehicles",
+      "format": "json",
+      "extension": "json",
+      "create": true,
+      "delete": true,
+      "identifier_field": "name",
+      "slug": "{{fields.slug}}",
+      "summary": "{{name}}  —  /{{slug}}/",
+      "sortable_fields": [
+        "order",
+        "name"
+      ],
+      "editor": {
+        "preview": false
+      },
+      "fields": [
+        {
+          "name": "slug",
+          "label": "Page address",
+          "hint": "The page's URL, e.g. toyota-mechanic for dukeautorepair.com/toyota-mechanic/. Don't change it on a live page; Google and other pages link to it.",
+          "pattern": [
+            "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "Lowercase words joined by hyphens"
+          ]
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "widget": "number",
+          "value_type": "int",
+          "default": 1000,
+          "hint": "Lower numbers come first on the Vehicles page and in the menu."
+        },
+        {
+          "name": "name",
+          "label": "Make",
+          "hint": "As shown in the menu and on the Vehicles page, e.g. Toyota or Chevy."
+        },
+        {
+          "name": "models",
+          "label": "Models",
+          "widget": "list",
+          "hint": "Shown under the make on the Vehicles page, e.g. Camry, Corolla, RAV4.",
+          "field": {
+            "name": "model",
+            "label": "Model",
+            "widget": "string"
+          }
+        },
+        {
+          "name": "metaTitle",
+          "label": "SEO title (browser tab and Google)"
+        },
+        {
+          "name": "metaDescription",
+          "label": "SEO description",
+          "widget": "text"
+        },
+        {
+          "name": "heading",
+          "label": "Page headline (H1)",
+          "hint": "e.g. Toyota Repair and Service in Alexandria, VA"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "widget": "text",
+          "hint": "Use **bold** and [link text](/page-address/) for links."
+        },
+        {
+          "name": "image",
+          "label": "Photo",
+          "widget": "image"
+        },
+        {
+          "name": "imageAlt",
+          "label": "Photo alt text",
+          "hint": "Describe the photo for Google and screen readers."
+        },
+        {
+          "name": "imagePosition",
+          "label": "Photo focus",
+          "default": "center 50%",
+          "hint": "Which part of the photo to keep when it's cropped, e.g. \"center 40%\" (lower % = nearer the top)."
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "widget": "list",
+          "summary": "{{fields.title}}",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Heading (H2)"
+            },
+            {
+              "name": "body",
+              "label": "Text",
+              "widget": "text",
+              "hint": "Use **bold** and [link text](/page-address/) for links."
+            }
+          ]
+        },
+        {
+          "name": "banner",
+          "label": "Bottom banner line",
+          "hint": "e.g. Precision Performance – Toyota Care at Duke Auto Repair."
+        }
+      ]
+    },
+    {
       "name": "articles",
       "label": "Car Tips articles",
       "label_singular": "Article",

@@ -1,0 +1,33 @@
+{
+  "slug": "mercedes-service",
+  "order": 70,
+  "name": "Mercedes-Benz",
+  "models": [
+    "C-Class",
+    "E-Class",
+    "GLC",
+    "GLE"
+  ],
+  "metaTitle": "Independent Mercedes Service in Alexandria, VA | Duke Auto",
+  "metaDescription": "Dealership-level Mercedes service in Alexandria, VA without the markup. Routine Service A & B, AIRMATIC suspension & ASSYST PLUS diagnostics.",
+  "heading": "Mercedes-Benz Repair and Service in Alexandria, VA",
+  "intro": "Mercedes-Benz vehicles are engineered for uncompromising luxury and performance. At Duke Auto Repair, we provide independent, dealership-level Mercedes-Benz service in Alexandria without the premium luxury markup.",
+  "image": "/images/shop/mercedes-in-bay.jpg",
+  "imageAlt": "Technician performing Mercedes Service A and B maintenance in Alexandria VA",
+  "imagePosition": "center 55%",
+  "sections": [
+    {
+      "title": "Mercedes Service A & B Flat-Rate Menu",
+      "body": "We expertly execute your routine Service A and Service B maintenance schedules to keep your warranty intact, utilizing a highly transparent Mercedes Service A & B Flat-Rate Menu. Our diagnostic team is fully equipped to handle complex Mercedes repairs, including AIRMATIC [air suspension failures](/suspension-repair/), brake pad and sensor replacements, and advanced electrical system troubleshooting."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Mercedes-Benz",
+      "body": "We reset your ASSYST PLUS maintenance computer and perform services using premium, factory-approved synthetic oils."
+    },
+    {
+      "title": "Mercedes-Benz Dashboard Warning Lights & Diagnostics",
+      "body": "If your Mercedes-Benz displays an AIRMATIC suspension alert or ASSYST PLUS service indicator, specialized [diagnostics](/check-engine-light-diagnostic/) are essential. Our technicians perform dealer-level diagnostic scans to resolve issues without the dealership fees."
+    }
+  ],
+  "banner": "Precision Performance – Mercedes-Benz Care at Duke Auto Repair."
+}

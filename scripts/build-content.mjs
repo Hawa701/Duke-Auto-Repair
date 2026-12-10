@@ -9,6 +9,7 @@
 //
 //   content/services/<slug>.json   one per service page
 //   content/articles/<slug>.json   one per Car Tips article (body in Markdown)
+//   content/vehicles/<slug>.json   one per vehicle make page
 //   content/business.json          hours, phone, rating snapshot, ...
 //   public/coupon-offers.json      coupons (also read by send-coupons.php)
 import { promises as fs } from "node:fs";
@@ -254,6 +255,24 @@ async function buildArticles(serviceSlugs) {
   return articles;
 }
 
+async function buildVehicles() {
+  const vehicles = [];
+  for (const { file, data } of (await readFolder("vehicles")).sort(byOrder)) {
+    requireText(file, data, ["slug", "name", "heading", "metaTitle", "metaDescription", "intro", "image", "imageAlt", "banner"]);
+    if (!SLUG.test(data.slug ?? "")) problem(file, `slug "${data.slug}" must be lowercase words joined by hyphens`);
+    const models = (data.models ?? []).map((model) => String(model).trim()).filter(Boolean);
+    if (!models.length) problem(file, "needs at least one model (shown on the Vehicles page)");
+    if (!Array.isArray(data.sections) || !data.sections.length) problem(file, "needs at least one section");
+    for (const [index, section] of (data.sections ?? []).entries()) {
+      if (!section?.title || !section?.body) problem(file, `section ${index + 1} needs a title and text`);
+    }
+    await checkImage(file, data.image, "photo");
+    const { order, ...rest } = data;
+    vehicles.push({ ...rest, models, imagePosition: data.imagePosition || "center 50%" });
+  }
+  return vehicles;
+}
+
 async function checkBusiness() {
   const file = path.join(ROOT, "content", "business.json");
   const data = await readJson(file);
@@ -299,13 +318,21 @@ export async function buildContent() {
     serviceSlugs.add(service.slug);
   }
   const articles = await buildArticles(serviceSlugs);
+  const vehicles = await buildVehicles();
+  // Service, vehicle and root-level article pages share the site root.
+  const rootPages = new Map(services.map((service) => [service.slug, "service page"]));
+  for (const article of articles.filter((item) => item.root)) rootPages.set(article.slug, "article");
+  for (const vehicle of vehicles) {
+    if (rootPages.has(vehicle.slug)) problems.push(`Vehicle "${vehicle.name}": the address /${vehicle.slug}/ is already used by a ${rootPages.get(vehicle.slug)}`);
+    rootPages.set(vehicle.slug, "vehicle page");
+  }
   await checkBusiness();
   await checkCoupons();
-  return { services, articles, problems: [...problems] };
+  return { services, articles, vehicles, problems: [...problems] };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { services, articles, problems: found } = await buildContent();
+  const { services, articles, vehicles, problems: found } = await buildContent();
   if (found.length) {
     console.error(`\nContent check failed (${found.length} problem${found.length > 1 ? "s" : ""}):`);
     for (const message of found) console.error(`  - ${message}`);
@@ -315,5 +342,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   await fs.mkdir(OUT, { recursive: true });
   await fs.writeFile(path.join(OUT, "services.json"), JSON.stringify(services, null, 2) + "\n");
   await fs.writeFile(path.join(OUT, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
-  console.log(`Content OK: ${services.length} service pages, ${articles.length} articles.`);
+  await fs.writeFile(path.join(OUT, "vehicles.json"), JSON.stringify(vehicles, null, 2) + "\n");
+  console.log(`Content OK: ${services.length} service pages, ${articles.length} articles, ${vehicles.length} vehicles.`);
 }

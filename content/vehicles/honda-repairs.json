@@ -1,0 +1,33 @@
+{
+  "slug": "honda-repairs",
+  "order": 20,
+  "name": "Honda",
+  "models": [
+    "Accord",
+    "Civic",
+    "CR-V",
+    "Pilot"
+  ],
+  "metaTitle": "Honda Repairs Near Me | Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Need reliable Honda repairs near me in Alexandria, VA? Expert VTEC service, timing belts & AC repairs for Civic, Accord & CR-V with free 5-mile shuttle.",
+  "heading": "Honda Repair and Service in Alexandria, VA",
+  "intro": "Hondas are engineered for incredible reliability and efficiency, making them a staple on Alexandria roads. From routine maintenance on your Civic or Accord to comprehensive family-vehicle care for your CR-V, Odyssey, or Pilot, Duke Auto Repair delivers expert Honda service without the premium dealership prices.",
+  "image": "/images/shop/honda-on-lift.jpg",
+  "imageAlt": "ASE technician performing Honda repairs in Alexandria VA",
+  "imagePosition": "center 40%",
+  "sections": [
+    {
+      "title": "Trustworthy Honda Auto Repair",
+      "body": "Our technicians understand the unique engineering of Honda's VTEC engines and drivetrains. We expertly handle critical Honda maintenance milestones, including crucial timing belt and water pump replacements on V6 engines, valve clearance adjustments, and addressing [AC compressor issues](/car-ac-repair/) common in older CR-Vs."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Honda",
+      "body": "Using the right fluids is vital, which is why we utilize factory-spec fluids like Honda Dual Pump Fluid II. Our goal is to ensure you receive dealership-level precision paired with the honest communication of a neighborhood shop. To help you avoid inflated dealership prices, we offer a [$25 Off Honda A1/B1 Service Coupon](/promotions/#coupon-honda) for our customers, directly saving you money on scheduled maintenance. Enjoy our free 5-mile local shuttle service so your daily routine isn't interrupted while we service your vehicle."
+    },
+    {
+      "title": "Honda Dashboard Warning Lights & Diagnostics",
+      "body": "Frequent Honda warning lights are triggered by misfires, VTEC solenoid pressure issues, or VVT system faults. Duke Auto Repair provides comprehensive computer [diagnostics](/check-engine-light-diagnostic/) and transparent flat-rate pricing to accurately identify the issue and perform reliable repairs."
+    }
+  ],
+  "banner": "Precision Performance – Honda Care at Duke Auto Repair."
+}

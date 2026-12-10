@@ -1,0 +1,33 @@
+{
+  "slug": "lexus-mechanic",
+  "order": 50,
+  "name": "Lexus",
+  "models": [
+    "RX",
+    "ES",
+    "NX",
+    "IS"
+  ],
+  "metaTitle": "Lexus Mechanic Near Me | Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Looking for an independent Lexus mechanic near me in Alexandria, VA? Hybrid drive checks, V6 timing belts & precision brake care at flat-rate prices.",
+  "heading": "Lexus Repair and Service in Alexandria, VA",
+  "intro": "Experience premium Japanese luxury service without the premium luxury price tag. At Duke Auto Repair, we provide Lexus owners with independent, expert repairs and maintenance services in Alexandria, VA.",
+  "image": "/images/shop/lexus-on-lift.jpg",
+  "imageAlt": "Lexus mechanic near me inspecting hybrid vehicle in Alexandria VA",
+  "imagePosition": "center 45%",
+  "sections": [
+    {
+      "title": "Trustworthy Lexus Auto Repair",
+      "body": "Are you searching for a [certified lexus mechanic near me](/check-engine-light-diagnostic/)? We provide comprehensive Lexus Hybrid Drive system checks, routine V6 timing belt services, precision [brake alignments](/brake-repair/) for a vibration-free ride, and advanced check engine light diagnostics."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Lexus",
+      "body": "Our goal is to ensure you receive the white-glove, professional service you expect from a Lexus dealership, combined with transparent flat-rate estimates."
+    },
+    {
+      "title": "Lexus Dashboard Warning Lights & Diagnostics",
+      "body": "When a warning light appears on your Lexus dashboard, accurate [diagnostics](/check-engine-light-diagnostic/) ensure your vehicle maintains its smooth ride. We provide thorough diagnostic evaluations and DVI photo updates to keep your Lexus in peak condition."
+    }
+  ],
+  "banner": "Precision Performance – Lexus Care at Duke Auto Repair."
+}

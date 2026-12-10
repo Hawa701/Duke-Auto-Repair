@@ -22,8 +22,9 @@ shown in GitHub under **Actions**.
 | Business details & coupons → Coupons | Coupons page, claim form and coupon email | `public/coupon-offers.json` |
 | Service pages | Text, SEO title/description, hero photo, shop photos and alt text, sections, menu order. New service pages can be added. | `content/services/*.json` |
 | Car Tips articles | Articles, including new ones (body in Markdown) | `content/articles/*.json` |
+| Vehicles | The makes listed on the Vehicles page and in the menu, their models, and each make's page (text, SEO title/description, photo, sections). New makes can be added. | `content/vehicles/*.json` |
 
-Everything else (page layouts, the home page, vehicle pages, redirects) is
+Everything else (page layouts, the home page, redirects) is
 still changed in code.
 
 **Photos:** uploads are resized to at most 1600px and saved as WebP

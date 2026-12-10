@@ -1,0 +1,33 @@
+{
+  "slug": "hyundai-maintenance",
+  "order": 30,
+  "name": "Hyundai",
+  "models": [
+    "Elantra",
+    "Sonata",
+    "Tucson",
+    "Santa Fe"
+  ],
+  "metaTitle": "Hyundai Maintenance Near Me | Alexandria, VA | Duke Auto",
+  "metaDescription": "Your dealership alternative for Hyundai maintenance near me in Alexandria, VA. Expert GDI carbon cleanings & diagnostics for Elantra, Sonata & Tucson.",
+  "heading": "Hyundai Repair and Service in Alexandria, VA",
+  "intro": "Duke Auto Repair is dedicated to providing exceptional, cost-effective care for your Elantra, Sonata, Tucson, or Santa Fe in Alexandria, VA as your premier dealership alternative.",
+  "image": "/images/shop/hyundai-under-hood.jpg",
+  "imageAlt": "Technician performing Hyundai maintenance and GDI diagnostics in Alexandria VA",
+  "imagePosition": "center 45%",
+  "sections": [
+    {
+      "title": "Trustworthy Hyundai Auto Repair",
+      "body": "Many Hyundai models utilize Gasoline Direct Injection (GDI) engines. We specialize in GDI carbon cleanings, monitoring engine oil consumption in older Theta II engines, and replacing faulty sensors."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Hyundai",
+      "body": "We provide dealership-level expertise with the honest, transparent flat-rate pricing of a locally owned business."
+    },
+    {
+      "title": "Hyundai Dashboard Warning Lights & Diagnostics",
+      "body": "Hyundai GDI engines frequently trigger codes related to intake valve carbon buildup. Duke Auto Repair delivers fast, precise [diagnostic evaluations](/check-engine-light-diagnostic/)."
+    }
+  ],
+  "banner": "Precision Performance – Hyundai Care at Duke Auto Repair."
+}

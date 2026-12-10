@@ -11,17 +11,19 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import urlopen
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/")
-# Service pages and articles come from content/ (via lib/generated/, built by
+# Service pages, vehicle pages and articles come from content/ (via lib/generated/, built by
 # scripts/build-content.mjs), so pages added in the admin are checked too.
 GENERATED = Path(__file__).resolve().parent.parent / "lib" / "generated"
 SERVICES = json.loads((GENERATED / "services.json").read_text(encoding="utf-8"))
 ARTICLES = json.loads((GENERATED / "articles.json").read_text(encoding="utf-8"))
+VEHICLES = json.loads((GENERATED / "vehicles.json").read_text(encoding="utf-8"))
 PUBLISHED = [a for a in ARTICLES if a.get("body") and a.get("subheading") and a.get("image") and a.get("date")]
 ROUTES = (
     ['/', '/about-us', '/services', '/vehicles', '/reviews', '/contact', '/promotions', '/thank-you-coupons', '/car-tips', '/quote']
     # Root-level service pages (Master SEO Blueprint).
     + [f"/{service['slug']}" for service in SERVICES]
-    + ['/toyota-mechanic', '/honda-repairs', '/nissan-repair-shop', '/ford-service', '/hyundai-maintenance', '/chevy-repair', '/bmw-service', '/mercedes-service', '/jeep-repair-shop', '/lexus-mechanic', '/audi-repair']
+    # Vehicle make pages, also at the site root.
+    + [f"/{vehicle['slug']}" for vehicle in VEHICLES]
     # Car Tips articles: at the site root or under /car-tips/.
     + [f"/{a['slug']}" if a.get("root") else f"/car-tips/{a['slug']}" for a in PUBLISHED]
 )

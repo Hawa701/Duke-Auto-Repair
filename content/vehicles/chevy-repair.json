@@ -1,0 +1,33 @@
+{
+  "slug": "chevy-repair",
+  "order": 100,
+  "name": "Chevy",
+  "models": [
+    "Silverado",
+    "Equinox",
+    "Malibu",
+    "Tahoe"
+  ],
+  "metaTitle": "Chevy Car Repair Near Me | Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Trusted Chevy car repair near me in Alexandria, VA. ASE-certified service for Silverado, Equinox & Tahoe using AC Delco OEM parts and full DVI reports.",
+  "heading": "Chevrolet Repair and Service in Alexandria, VA",
+  "intro": "Whether you rely on a Chevy Silverado for heavy towing or an Equinox, Tahoe, or Malibu for the family commute, Duke Auto Repair delivers the absolute best Chevrolet repairs and maintenance services in Alexandria, VA.",
+  "image": "/images/about/state-inspection.jpg",
+  "imageAlt": "Chevy car repair technician inspecting Silverado in Alexandria VA",
+  "imagePosition": "center 55%",
+  "sections": [
+    {
+      "title": "Trustworthy Chevy Auto Repair",
+      "body": "We expertly address common issues like [transmission shudder](/transmission-repair/) in 6-speed and 8-speed automatic transmissions, Active Fuel Management (AFM) lifter issues in Silverado V8 engines, and timing chain wear in the Chevy Equinox."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Chevy",
+      "body": "We use top-tier AC Delco OEM parts. We are fully equipped to handle the heavy-duty suspension demands of Chevy trucks."
+    },
+    {
+      "title": "Chevy Dashboard Warning Lights & Diagnostics",
+      "body": "When your StabiliTrak warning or check engine light comes on, trust Duke Auto Repair for precise [diagnostic testing](/check-engine-light-diagnostic/) with full DVI transparency."
+    }
+  ],
+  "banner": "Precision Performance – Chevy Care at Duke Auto Repair."
+}

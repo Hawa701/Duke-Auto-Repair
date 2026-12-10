@@ -1,0 +1,33 @@
+{
+  "slug": "nissan-repair-shop",
+  "order": 40,
+  "name": "Nissan",
+  "models": [
+    "Altima",
+    "Sentra",
+    "Rogue",
+    "Pathfinder"
+  ],
+  "metaTitle": "Independent Nissan Repair Shop in Alexandria, VA | Duke Auto",
+  "metaDescription": "Skip the dealership at our independent Nissan repair shop in Alexandria, VA. Specialized CVT fluid exchanges & diagnostics for Altima, Rogue & Pathfinder.",
+  "heading": "Nissan Repair and Service in Alexandria, VA",
+  "intro": "Skip the long waits and inflated prices at the local Nissan dealership. Duke Auto Repair provides expert Nissan repairs in Alexandria. Whether you drive an Altima, Sentra, Rogue, Pathfinder, or Frontier, trust our [ASE-certified mechanics](/mechanic-alexandria-va/) to keep your Nissan running safely and smoothly.",
+  "image": "/images/shop/nissan-in-bay.jpg",
+  "imageAlt": "Nissan repair shop technician servicing CVT transmission in Alexandria VA",
+  "imagePosition": "center 55%",
+  "sections": [
+    {
+      "title": "Trustworthy Nissan Auto Repair",
+      "body": "Because Nissan relies heavily on Continuously Variable Transmissions (CVT), strict maintenance is absolutely critical. Our technicians specialize in Nissan CVT [fluid exchanges](/transmission-repair/) and diagnostics to prevent premature transmission failure."
+    },
+    {
+      "title": "Why Choose Duke Auto Repair For Your Nissan",
+      "body": "We utilize factory-specified NS-2 and NS-3 CVT fluids and high-quality OEM-equivalent parts. We provide transparent estimates and clear explanations of what needs immediate attention versus what can wait. Need a major CVT [transmission repair](/transmission-repair/)?"
+    },
+    {
+      "title": "Nissan Dashboard Warning Lights & Diagnostics",
+      "body": "An illuminated CVT transmission warning light requires immediate attention. Our [ASE-certified mechanics](/mechanic-alexandria-va/) run full diagnostic scans to resolve mass airflow sensor failures or early CVT performance issues quickly."
+    }
+  ],
+  "banner": "Precision Performance – Nissan Care at Duke Auto Repair."
+}

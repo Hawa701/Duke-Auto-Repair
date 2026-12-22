@@ -17,6 +17,7 @@ GENERATED = Path(__file__).resolve().parent.parent / "lib" / "generated"
 SERVICES = json.loads((GENERATED / "services.json").read_text(encoding="utf-8"))
 ARTICLES = json.loads((GENERATED / "articles.json").read_text(encoding="utf-8"))
 VEHICLES = json.loads((GENERATED / "vehicles.json").read_text(encoding="utf-8"))
+PAGES = json.loads((GENERATED / "pages.json").read_text(encoding="utf-8"))
 PUBLISHED = [a for a in ARTICLES if a.get("body") and a.get("subheading") and a.get("image") and a.get("date")]
 ROUTES = (
     ['/', '/about-us', '/services', '/vehicles', '/reviews', '/contact', '/promotions', '/thank-you-coupons', '/car-tips', '/quote']
@@ -26,6 +27,8 @@ ROUTES = (
     + [f"/{vehicle['slug']}" for vehicle in VEHICLES]
     # Car Tips articles: at the site root or under /car-tips/.
     + [f"/{a['slug']}" if a.get("root") else f"/car-tips/{a['slug']}" for a in PUBLISHED]
+    # Pages added in the admin (Pages), e.g. /promotions/inspection.
+    + [page["path"].rstrip("/") for page in PAGES]
 )
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -131,3 +134,17 @@ for removed in ["/blog", "/emissions-test", "/tires", "/about", "/coupons", "/se
     assert fetch(removed)[0] == 404, f"Removed {removed} route should return 404"
 print("PASS internal page/section links, stylesheets, fonts, background images, and removed routes")
 print("NOTE: These are document checks, not browser viewport or visual tests.")
+
+# sitemap.xml, robots.txt and llms.txt (written by scripts/build-content.mjs).
+status, body, _ = fetch("/sitemap.xml")
+assert status == 200, f"/sitemap.xml: HTTP {status}"
+locations = re.findall(r"<loc>([^<]+)</loc>", body.decode("utf-8"))
+assert locations, "/sitemap.xml: no pages listed"
+for location in locations:
+    path = urlsplit(location).path.rstrip("/") or "/"
+    assert path in documents, f"/sitemap.xml: lists {location}, which isn't a checked page"
+status, body, _ = fetch("/robots.txt")
+assert status == 200 and b"Sitemap: https://www.dukeautorepair.com/sitemap.xml" in body, "/robots.txt: missing Sitemap line"
+status, body, _ = fetch("/llms.txt")
+assert status == 200 and body.startswith(b"# Duke Auto Repair"), "/llms.txt: missing"
+print(f"PASS sitemap.xml ({len(locations)} pages), robots.txt and llms.txt")

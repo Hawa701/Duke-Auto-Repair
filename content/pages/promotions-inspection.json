@@ -1,0 +1,18 @@
+{
+  "location": "promotions",
+  "slug": "inspection",
+  "title": "$5 Off Your Virginia State Safety Inspection",
+  "metaTitle": "$5 Off VA State Safety Inspection in Alexandria, VA | Duke Auto",
+  "metaDescription": "Save $5 on your Virginia State Safety Inspection at Duke Auto Repair, 5220 Duke St, Alexandria. Walk-ins welcome Monday–Saturday. Claim your coupon online.",
+  "intro": "Beat the end-of-the-month rush. Claim your coupon below, then walk in or book online, and show the coupon at check-in. Our certified inspectors complete your [Virginia State Safety Inspection](/virginia-safety-inspection/) quickly and get you back on the road.",
+  "image": "/images/services/safety-inspection-decal.jpg",
+  "imageAlt": "Certified Virginia state inspector checking a windshield inspection decal at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 40%",
+  "coupons": [
+    "VAINSP5"
+  ],
+  "sections": [],
+  "buttonLabel": "Book Your Inspection",
+  "buttonLink": "https://booking.shopgenie.io/?r=23ldju",
+  "hideFromSearch": false
+}

@@ -6,7 +6,7 @@
     "predev": "node scripts/build-content.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/build-content.mjs",
-    "build": "next build && node scripts/fix-segment-files.mjs",
+    "build": "next build && node scripts/fix-segment-files.mjs && node scripts/write-redirects.mjs",
     "content": "node scripts/build-content.mjs",
     "start": "next start",
     "lint": "eslint",

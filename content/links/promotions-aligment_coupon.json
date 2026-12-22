@@ -1,0 +1,5 @@
+{
+  "from": "promotions/aligment_coupon",
+  "to": "/promotions/alignment_coupon/",
+  "note": "Misspelled address the admins asked for; forwards to the alignment coupon page."
+}

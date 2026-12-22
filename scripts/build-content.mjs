@@ -10,6 +10,11 @@
 //   content/services/<slug>.json   one per service page
 //   content/articles/<slug>.json   one per Car Tips article (body in Markdown)
 //   content/vehicles/<slug>.json   one per vehicle make page
+//   content/pages/*.json           pages admins add (e.g. /promotions/inspection/)
+//   content/links/*.json           short links that forward (301) to any address
+//
+// It also writes public/sitemap.xml, public/robots.txt and public/llms.txt
+// from the full list of pages, so they always match the site.
 //   content/business.json          hours, phone, rating snapshot, ...
 //   public/coupon-offers.json      coupons (also read by send-coupons.php)
 import { promises as fs } from "node:fs";
@@ -29,6 +34,14 @@ const LOGOS = ["ase", "va-safety", "air-check"];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+// Admin pages and links also allow underscores, e.g. /promotions/brake_coupon/.
+const PAGE_SLUG = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
+const LINK_PATH = /^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/;
+const SITE = "https://www.dukeautorepair.com";
+// Pages that aren't made from content/ (see app/). Thank-you is left out: it's noindex.
+const FIXED_PAGES = ["/", "/about-us/", "/services/", "/vehicles/", "/reviews/", "/contact/", "/promotions/", "/car-tips/", "/quote/"];
+// Addresses a link must never take over.
+const RESERVED = /^(_next|images|fonts|admin|send-[a-z]+\.php|404|sitemap\.xml|robots\.txt|llms\.txt)(\/|$)/i;
 
 const problems = [];
 const problem = (file, message) =>
@@ -273,6 +286,52 @@ async function buildVehicles() {
   return vehicles;
 }
 
+async function buildPages(couponCodes) {
+  const pages = [];
+  for (const { file, data } of await readFolder("pages")) {
+    requireText(file, data, ["slug", "title", "intro"]);
+    if (!["promotions", "root"].includes(data.location)) problem(file, `location "${data.location}" must be promotions or root`);
+    if (!PAGE_SLUG.test(data.slug ?? "")) problem(file, `address "${data.slug}" must be lowercase letters and numbers, joined by - or _`);
+    if (data.image) await checkImage(file, data.image, "photo");
+    else problem(file, "needs a photo for the top of the page");
+    for (const code of data.coupons ?? []) {
+      if (!couponCodes.has(code)) problem(file, `coupon ${code} doesn't exist (check Business details & coupons → Coupons)`);
+    }
+    for (const [index, section] of (data.sections ?? []).entries()) {
+      if (!section?.title || !section?.body) problem(file, `section ${index + 1} needs a title and text`);
+    }
+    if (data.buttonLink && !/^(\/|https?:\/\/|tel:|mailto:)/.test(data.buttonLink)) problem(file, `button link "${data.buttonLink}" must start with /, https://, tel: or mailto:`);
+    const path = data.location === "root" ? `/${data.slug}/` : `/promotions/${data.slug}/`;
+    pages.push({
+      ...data,
+      path,
+      coupons: data.coupons ?? [],
+      sections: data.sections ?? [],
+      imagePosition: data.imagePosition || "center 50%",
+      hideFromSearch: Boolean(data.hideFromSearch),
+      file: path,
+    });
+  }
+  return pages.sort((a, b) => a.path.localeCompare(b.path)).map(({ file, ...page }) => page);
+}
+
+async function buildLinks(takenPaths) {
+  const links = [];
+  const seen = new Map();
+  for (const { file, data } of await readFolder("links")) {
+    const from = String(data.from ?? "").trim().replace(/^\/+|\/+$/g, "");
+    const to = String(data.to ?? "").trim();
+    if (!LINK_PATH.test(from)) problem(file, `short link "${data.from}" may only use letters, numbers, - and _, with / between parts (e.g. promotions/brake_coupon)`);
+    else if (RESERVED.test(from)) problem(file, `short link "${from}" would take over a system address`);
+    else if (takenPaths.has(`/${from.toLowerCase()}/`)) problem(file, `short link /${from}/ is already a page on the site`);
+    else if (seen.has(from.toLowerCase())) problem(file, `short link /${from}/ is set twice (also in ${seen.get(from.toLowerCase())})`);
+    if (!/^(\/|https?:\/\/)[^\s$]*$/.test(to)) problem(file, `"forwards to" must start with / or https:// and contain no spaces`);
+    seen.set(from.toLowerCase(), path.basename(file));
+    links.push({ from, to, ...(data.note ? { note: data.note } : {}) });
+  }
+  return links.sort((a, b) => a.from.localeCompare(b.from));
+}
+
 async function checkBusiness() {
   const file = path.join(ROOT, "content", "business.json");
   const data = await readJson(file);
@@ -292,7 +351,7 @@ async function checkBusiness() {
 async function checkCoupons() {
   const file = path.join(ROOT, "public", "coupon-offers.json");
   const data = await readJson(file);
-  if (!data) return;
+  if (!data) return [];
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   for (const key of ["senderEmail", "shopCopyEmail"]) {
     if (!EMAIL.test(data[key] ?? "")) problem(file, `${key} "${data[key] ?? ""}" isn't an email address`);
@@ -307,6 +366,77 @@ async function checkCoupons() {
     if (codes.has(coupon.code)) problem(file, `${where}: promo code ${coupon.code} is used twice`);
     codes.add(coupon.code);
   }
+  return data.coupons ?? [];
+}
+
+/* ---------- sitemap.xml, robots.txt, llms.txt ---------- */
+
+const xml = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Plain text for llms.txt: "[link](/path/)" and "**bold**" become plain words.
+const plain = (text) => String(text ?? "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").trim();
+const clock = (time) => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
+};
+
+async function writeSeoFiles({ services, articles, vehicles, pages, pagePaths }) {
+  const pub = path.join(ROOT, "public");
+
+  const urls = pagePaths.map(({ path: p, lastModified }) =>
+    `  <url>\n    <loc>${xml(SITE + p)}</loc>\n${lastModified ? `    <lastmod>${lastModified}</lastmod>\n` : ""}  </url>`);
+  await fs.writeFile(path.join(pub, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+
+  await fs.writeFile(path.join(pub, "robots.txt"), [
+    "# dukeautorepair.com: every page may be crawled. Generated by scripts/build-content.mjs.",
+    "User-agent: *",
+    "Allow: /",
+    // The email scripts aren't pages.
+    "Disallow: /send-quote.php",
+    "Disallow: /send-coupons.php",
+    "",
+    `Sitemap: ${SITE}/sitemap.xml`,
+    "",
+  ].join("\n"));
+
+  const business = JSON.parse(await fs.readFile(path.join(ROOT, "content", "business.json"), "utf8"));
+  const hours = business.hours.map((row) => `${row.days}: ${row.closed ? "Closed" : `${clock(row.opens)} – ${clock(row.closes)}`}`).join("; ");
+  const published = articles.filter((a) => a.body && a.subheading && a.image && a.date);
+  const line = (title, href, about) => `- [${plain(title)}](${SITE}${href})${about ? `: ${plain(about)}` : ""}`;
+  const llms = [
+    "# Duke Auto Repair & Service",
+    "",
+    "> Independent, ASE-certified auto repair shop at 5220 Duke St, Alexandria, VA 22304, serving Alexandria and Northern Virginia: maintenance, repairs, diagnostics, and Virginia safety and emissions inspections for domestic, Asian and European vehicles.",
+    "",
+    `- Phone: ${business.phone}`,
+    `- Email: ${business.email}`,
+    `- Hours: ${hours}`,
+    `- Book online: ${business.bookingUrl}`,
+    `- Warranty: ${business.warranty?.long ?? ""}`,
+    `- Google rating: ${business.googleRating.rating} from ${Math.floor(business.googleRating.reviewCount / 10) * 10}+ reviews`,
+    "",
+    "## Main pages",
+    "",
+    line("About Duke Auto Repair", "/about-us/", "the shop, team and history"),
+    line("All services", "/services/"),
+    line("Vehicles we service", "/vehicles/"),
+    line("Coupons and offers", "/promotions/"),
+    line("Customer reviews", "/reviews/"),
+    line("Contact and directions", "/contact/"),
+    line("Request a quote", "/quote/"),
+    "",
+    "## Services",
+    "",
+    ...services.map((svc) => line(svc.name, `/${svc.slug}/`, svc.summary)),
+    "",
+    "## Vehicles",
+    "",
+    ...vehicles.map((v) => line(`${v.name} repair`, `/${v.slug}/`, v.models.join(", "))),
+    ...(pages.some((p) => !p.hideFromSearch) ? ["", "## Offers and other pages", "", ...pages.filter((p) => !p.hideFromSearch).map((p) => line(p.title, p.path))] : []),
+    ...(published.length ? ["", "## Car Tips", "", ...published.map((a) => line(a.title, a.root ? `/${a.slug}/` : `/car-tips/${a.slug}/`, a.subheading))] : []),
+    "",
+  ].join("\n");
+  await fs.writeFile(path.join(pub, "llms.txt"), llms);
 }
 
 export async function buildContent() {
@@ -327,12 +457,33 @@ export async function buildContent() {
     rootPages.set(vehicle.slug, "vehicle page");
   }
   await checkBusiness();
-  await checkCoupons();
-  return { services, articles, vehicles, problems: [...problems] };
+  const coupons = await checkCoupons();
+  const pages = await buildPages(new Set(coupons.map((coupon) => coupon.code)));
+  // Every address that is a page, for clash checks and the sitemap.
+  const published = articles.filter((a) => a.body && a.subheading && a.image && a.date);
+  const pagePaths = [
+    ...FIXED_PAGES.map((p) => ({ path: p })),
+    ...services.map((s) => ({ path: `/${s.slug}/` })),
+    ...vehicles.map((v) => ({ path: `/${v.slug}/` })),
+    ...published.map((a) => ({ path: a.root ? `/${a.slug}/` : `/car-tips/${a.slug}/`, lastModified: a.date })),
+    ...pages.filter((p) => !p.hideFromSearch).map((p) => ({ path: p.path })),
+  ];
+  const taken = new Set([...pagePaths.map((p) => p.path), ...pages.map((p) => p.path), "/thank-you-coupons/"].map((p) => p.toLowerCase()));
+  for (const page of pages.filter((p) => p.location === "root")) {
+    if (rootPages.has(page.slug)) problems.push(`Page "${page.title}": the address ${page.path} is already used by a ${rootPages.get(page.slug)}`);
+    rootPages.set(page.slug, "page");
+  }
+  const promoSeen = new Set();
+  for (const page of pages) {
+    if (promoSeen.has(page.path)) problems.push(`Two pages use the address ${page.path}`);
+    promoSeen.add(page.path);
+  }
+  const links = await buildLinks(taken);
+  return { services, articles, vehicles, pages, links, pagePaths, problems: [...problems] };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { services, articles, vehicles, problems: found } = await buildContent();
+  const { services, articles, vehicles, pages, links, pagePaths, problems: found } = await buildContent();
   if (found.length) {
     console.error(`\nContent check failed (${found.length} problem${found.length > 1 ? "s" : ""}):`);
     for (const message of found) console.error(`  - ${message}`);
@@ -343,5 +494,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   await fs.writeFile(path.join(OUT, "services.json"), JSON.stringify(services, null, 2) + "\n");
   await fs.writeFile(path.join(OUT, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
   await fs.writeFile(path.join(OUT, "vehicles.json"), JSON.stringify(vehicles, null, 2) + "\n");
-  console.log(`Content OK: ${services.length} service pages, ${articles.length} articles, ${vehicles.length} vehicles.`);
+  await fs.writeFile(path.join(OUT, "pages.json"), JSON.stringify(pages, null, 2) + "\n");
+  await fs.writeFile(path.join(OUT, "links.json"), JSON.stringify(links, null, 2) + "\n");
+  await writeSeoFiles({ services, articles, vehicles, pages, pagePaths });
+  console.log(`Content OK: ${services.length} service pages, ${articles.length} articles, ${vehicles.length} vehicles, ${pages.length} added pages, ${links.length} short links.`);
 }

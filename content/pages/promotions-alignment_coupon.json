@@ -1,0 +1,18 @@
+{
+  "location": "promotions",
+  "slug": "alignment_coupon",
+  "title": "$50 Off a Precision Wheel Alignment",
+  "metaTitle": "$50 Off Wheel Alignment in Alexandria, VA | Duke Auto Repair",
+  "metaDescription": "Save $50 on a precision four-wheel alignment at Duke Auto Repair in Alexandria, VA. Protect your tires and improve handling. Claim your coupon online.",
+  "intro": "Car pulling to one side or wearing tires unevenly? Claim your coupon below and save $50 on a computerized four-wheel [wheel alignment](/wheel-alignment/) for most passenger cars.",
+  "image": "/images/services/alignment-laser.jpg",
+  "imageAlt": "Computerized four-wheel laser alignment service on a vehicle at Duke Auto Repair in Alexandria, VA",
+  "imagePosition": "center 45%",
+  "coupons": [
+    "ALIGN50"
+  ],
+  "sections": [],
+  "buttonLabel": "Book Your Alignment",
+  "buttonLink": "https://booking.shopgenie.io/?r=23ldgo",
+  "hideFromSearch": false
+}

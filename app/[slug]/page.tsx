@@ -2,21 +2,24 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArticleView, { articleMetadata } from "@/components/article-view";
 import SiloPage from "@/components/silo-page";
+import CustomPageView, { customPageMetadata } from "@/components/custom-page";
 import { plainText } from "@/components/rich-text";
 import { isPublished, publishedArticles, type Article } from "@/lib/articles";
 import { findService, services, type Service } from "@/lib/services";
 import { rootVehicles, vehicles, type Vehicle } from "@/lib/vehicles";
+import { rootCustomPages, type CustomPage } from "@/lib/custom-pages";
 
 // Root-level URLs from the Master SEO Blueprint: the service pages
 // (e.g. /brake-repair/), the blueprint vehicle brands (e.g. /toyota-mechanic/)
-// and the blueprint Car Tips articles once they are published.
+// and the blueprint Car Tips articles once they are published, plus pages
+// admins add at the root (admin → Pages, location "Site root").
 
 export const dynamicParams = false;
 
 const rootArticles = publishedArticles.filter((article) => article.root);
 
 export function generateStaticParams() {
-  return [...services, ...rootVehicles, ...rootArticles].map(({ slug }) => ({
+  return [...services, ...rootVehicles, ...rootArticles, ...rootCustomPages].map(({ slug }) => ({
     slug,
   }));
 }
@@ -24,7 +27,8 @@ export function generateStaticParams() {
 type Resolved =
   | { kind: "service"; item: Service }
   | { kind: "vehicle"; item: Vehicle }
-  | { kind: "article"; item: Article };
+  | { kind: "article"; item: Article }
+  | { kind: "custom"; item: CustomPage };
 
 const resolve = async (
   params: PageProps<"/[slug]">["params"],
@@ -36,6 +40,8 @@ const resolve = async (
   if (vehicle) return { kind: "vehicle", item: vehicle };
   const article = rootArticles.find((item) => item.slug === slug);
   if (article) return { kind: "article", item: article };
+  const custom = rootCustomPages.find((item) => item.slug === slug);
+  if (custom) return { kind: "custom", item: custom };
 };
 
 export async function generateMetadata({
@@ -46,6 +52,7 @@ export async function generateMetadata({
   if (page.kind === "article") {
     return isPublished(page.item) ? articleMetadata(page.item) : {};
   }
+  if (page.kind === "custom") return customPageMetadata(page.item);
   const { metaTitle, metaDescription, heading, intro } = page.item;
   return {
     title: metaTitle ? { absolute: metaTitle } : heading,
@@ -63,6 +70,8 @@ export default async function RootSlugPage({
     if (!isPublished(page.item)) notFound();
     return <ArticleView article={page.item} />;
   }
+
+  if (page.kind === "custom") return <CustomPageView page={page.item} />;
 
   if (page.kind === "service") {
     const service = page.item;

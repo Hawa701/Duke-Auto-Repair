@@ -23,9 +23,21 @@ shown in GitHub under **Actions**.
 | Service pages | Text, SEO title/description, hero photo, shop photos and alt text, sections, menu order. New service pages can be added. | `content/services/*.json` |
 | Car Tips articles | Articles, including new ones (body in Markdown) | `content/articles/*.json` |
 | Vehicles | The makes listed on the Vehicles page and in the menu, their models, and each make's page (text, SEO title/description, photo, sections). New makes can be added. | `content/vehicles/*.json` |
+| Pages | Extra pages at any address under `/promotions/` or at the site root, e.g. `/promotions/inspection/`: headline, photo, intro, coupons with Claim buttons, sections and a button. Can be hidden from Google. | `content/pages/*.json` |
+| Short links | Addresses that forward (301) to another page or site, e.g. `/promotions/aligment_coupon` → `/promotions/alignment_coupon/`. For flyers, ads and misspelled links. | `content/links/*.json` |
 
-Everything else (page layouts, the home page, redirects) is
-still changed in code.
+The sitemap (`/sitemap.xml`), `/robots.txt` and `/llms.txt` (a summary of the
+shop and its pages for AI assistants) are rebuilt from this content on every
+deploy, so new pages are listed automatically. Pages with "Hide from Google"
+on stay out of the sitemap.
+
+Everything else (page layouts, the home page) is still changed in code.
+
+**Making a coupon landing page** (e.g. `/promotions/brake_coupon/`):
+1. Add the coupon in Business details & coupons → Coupons, if it doesn't exist yet.
+2. Pages → New Page: Where = Under /promotions/, Page address = `brake_coupon`,
+   then headline, intro, photo, and the coupon's promo code under "Coupons on this page".
+3. Save. The page is live in about 5 minutes.
 
 **Photos:** uploads are resized to at most 1600px and saved as WebP
 automatically, so they load as fast as the site's other photos. Every photo
@@ -35,7 +47,8 @@ needs alt text.
 `[link text](/page-address/)`.
 
 **Don't rename a live page's address (slug).** Google and other pages link to
-it. If one must change, add a 301 redirect to `public/.htaccess` in code.
+it. If one must change, add the old address under Short links so it forwards
+to the new one.
 
 ---
 

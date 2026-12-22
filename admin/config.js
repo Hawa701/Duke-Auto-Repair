@@ -615,6 +615,201 @@ window.DUKE_CMS_CONFIG = {
       ]
     },
     {
+      "name": "pages",
+      "label": "Pages",
+      "label_singular": "Page",
+      "icon": "note_add",
+      "description": "Extra pages, such as a coupon landing page at dukeautorepair.com/promotions/inspection/. A new page goes live about 5 minutes after you save.",
+      "folder": "content/pages",
+      "format": "json",
+      "extension": "json",
+      "create": true,
+      "delete": true,
+      "identifier_field": "title",
+      "slug": "{{fields.location}}-{{fields.slug}}",
+      "summary": "{{title}}  —  {{location}}/{{slug}}",
+      "sortable_fields": [
+        "title",
+        "slug"
+      ],
+      "editor": {
+        "preview": false
+      },
+      "fields": [
+        {
+          "name": "location",
+          "label": "Where the page lives",
+          "widget": "select",
+          "default": "promotions",
+          "options": [
+            {
+              "label": "Under /promotions/ (e.g. /promotions/inspection/)",
+              "value": "promotions"
+            },
+            {
+              "label": "At the site root (e.g. /winter-special/)",
+              "value": "root"
+            }
+          ]
+        },
+        {
+          "name": "slug",
+          "label": "Page address",
+          "hint": "The last part of the URL, e.g. brake_coupon for dukeautorepair.com/promotions/brake_coupon/. Lowercase letters and numbers, joined by - or _. Don't change it once the page is shared; use Short links to forward an old address.",
+          "pattern": [
+            "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+            "Lowercase letters and numbers, joined by - or _"
+          ]
+        },
+        {
+          "name": "title",
+          "label": "Page headline (H1)",
+          "hint": "e.g. $40 Off Brake Pads & Rotors"
+        },
+        {
+          "name": "metaTitle",
+          "label": "SEO title (browser tab and Google)",
+          "required": false,
+          "hint": "Leave empty to use the headline."
+        },
+        {
+          "name": "metaDescription",
+          "label": "SEO description",
+          "widget": "text",
+          "required": false,
+          "hint": "One or two sentences for Google. Leave empty to use the intro."
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "widget": "text",
+          "hint": "The first paragraph shows under the headline; a blank line starts a new paragraph below it. Use **bold** and [link text](/page-address/) for links."
+        },
+        {
+          "name": "image",
+          "label": "Photo",
+          "widget": "image",
+          "hint": "Wide photo for the top of the page (about 1600 px wide)."
+        },
+        {
+          "name": "imageAlt",
+          "label": "Photo alt text",
+          "required": false,
+          "hint": "Describe the photo for Google and screen readers."
+        },
+        {
+          "name": "imagePosition",
+          "label": "Photo focus",
+          "default": "center 50%",
+          "required": false,
+          "hint": "Which part of the photo to keep when it's cropped, e.g. center 30% (higher) or center 70% (lower)."
+        },
+        {
+          "name": "coupons",
+          "label": "Coupons on this page",
+          "widget": "list",
+          "required": false,
+          "hint": "Promo codes from Business details & coupons → Coupons, e.g. VAINSP5. Each shows as a coupon card with a Claim button.",
+          "field": {
+            "name": "code",
+            "label": "Promo code",
+            "widget": "string"
+          }
+        },
+        {
+          "name": "sections",
+          "label": "Sections",
+          "widget": "list",
+          "required": false,
+          "label_singular": "section",
+          "summary": "{{fields.title}}",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Heading"
+            },
+            {
+              "name": "body",
+              "label": "Text",
+              "widget": "text",
+              "hint": "A blank line starts a new paragraph. Use **bold** and [link text](/page-address/)."
+            }
+          ]
+        },
+        {
+          "name": "buttonLabel",
+          "label": "Button text",
+          "required": false,
+          "default": "Book an Appointment"
+        },
+        {
+          "name": "buttonLink",
+          "label": "Button link",
+          "required": false,
+          "hint": "Leave empty for online booking. Or a page address like /contact/, a full https:// link, or tel:+17032120608.",
+          "pattern": [
+            "^(/|https?://|tel:|mailto:)",
+            "Start with /, https://, tel: or mailto:"
+          ]
+        },
+        {
+          "name": "hideFromSearch",
+          "label": "Hide from Google",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "hint": "Turn on for pages only meant for one ad or flyer. They still work, but stay out of Google and the sitemap."
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "label": "Short links",
+      "label_singular": "Short link",
+      "icon": "link",
+      "description": "Addresses that forward to another page (a permanent 301 redirect), e.g. dukeautorepair.com/promotions/aligment_coupon → /promotions/alignment_coupon/. Good for flyers, ads and fixing misspelled links.",
+      "folder": "content/links",
+      "format": "json",
+      "extension": "json",
+      "create": true,
+      "delete": true,
+      "identifier_field": "from",
+      "slug": "{{fields.from}}",
+      "summary": "/{{from}}/  →  {{to}}",
+      "sortable_fields": [
+        "from"
+      ],
+      "editor": {
+        "preview": false
+      },
+      "fields": [
+        {
+          "name": "from",
+          "label": "Short link",
+          "hint": "The address after dukeautorepair.com/, e.g. promotions/brake_coupon or winter. Letters, numbers, - and _, with / between parts. It can't be an address that is already a page.",
+          "pattern": [
+            "^/?[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/?$",
+            "Letters, numbers, - and _, with / between parts"
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Forwards to",
+          "hint": "A page on the site, like /promotions/ or /brake-repair/, or a full https:// link to another site.",
+          "pattern": [
+            "^(/|https?://)\\S*$",
+            "Start with / or https://, no spaces"
+          ]
+        },
+        {
+          "name": "note",
+          "label": "Note (for admins)",
+          "required": false,
+          "hint": "Where the link is used, e.g. 'Winter flyer 2026'. Not shown on the site."
+        }
+      ]
+    },
+    {
       "name": "articles",
       "label": "Car Tips articles",
       "label_singular": "Article",

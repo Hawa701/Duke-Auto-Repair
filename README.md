@@ -83,7 +83,7 @@ Files in `public/` are served from the site root: `public/images/about/lounge.jp
 
 ## Updating the site
 
-Most content is edited in the **website admin at https://admin.dukeautorepair.com** (opening hours, phone, coupons, service pages, vehicle pages, Car Tips articles). Saving there deploys the site automatically. See [docs/ADMIN.md](docs/ADMIN.md) for the admin, sign-in and the one-time deploy setup.
+Most content is edited in the **website admin at https://admin.dukeautorepair.com** (opening hours, phone, coupons, service pages, vehicle pages, extra pages and short links, Car Tips articles). Saving there deploys the site automatically. See [docs/ADMIN.md](docs/ADMIN.md) for the admin, sign-in and the one-time deploy setup.
 
 | Change | Where to work |
 | --- | --- |
@@ -94,6 +94,9 @@ Most content is edited in the **website admin at https://admin.dukeautorepair.co
 | Services overview groups (titles, photos) | [lib/services.ts](lib/services.ts) |
 | Vehicle brand pages: list, models, copy, photo, SEO, menu order | Admin, or [content/vehicles/](content/vehicles) |
 | Car Tips articles (titles without copy show as "Coming soon") | Admin, or [content/articles/](content/articles) |
+| Extra pages, e.g. /promotions/inspection/ (layout in [components/custom-page.tsx](components/custom-page.tsx)) | Admin → Pages, or [content/pages/](content/pages) |
+| Short links (301 redirects, written into out/.htaccess by [scripts/write-redirects.mjs](scripts/write-redirects.mjs)) | Admin → Short links, or [content/links/](content/links) |
+| sitemap.xml, robots.txt, llms.txt (generated into public/ from content) | [scripts/build-content.mjs](scripts/build-content.mjs) |
 | Shared service/vehicle page layout | [components/silo-page.tsx](components/silo-page.tsx) |
 | Coupon offers, promo codes, expiry dates and booking links (website and email) | Admin, or [public/coupon-offers.json](public/coupon-offers.json) |
 | Coupon email sender, BCC lead inbox and email layout | [public/send-coupons.php](public/send-coupons.php) |

@@ -627,7 +627,7 @@ window.DUKE_CMS_CONFIG = {
       "delete": true,
       "identifier_field": "title",
       "slug": "{{fields.location}}-{{fields.slug}}",
-      "summary": "{{title}}  —  {{location}}/{{slug}}",
+      "summary": "{{title}}",
       "sortable_fields": [
         "title",
         "slug"
@@ -643,14 +643,15 @@ window.DUKE_CMS_CONFIG = {
           "default": "promotions",
           "options": [
             {
-              "label": "Under /promotions/ (e.g. /promotions/inspection/)",
+              "label": "Promotions (/promotions/…)",
               "value": "promotions"
             },
             {
-              "label": "At the site root (e.g. /winter-special/)",
+              "label": "Site root (/…)",
               "value": "root"
             }
-          ]
+          ],
+          "hint": "Promotions: dukeautorepair.com/promotions/<address>/. Site root: dukeautorepair.com/<address>/."
         },
         {
           "name": "slug",
@@ -775,7 +776,7 @@ window.DUKE_CMS_CONFIG = {
       "delete": true,
       "identifier_field": "from",
       "slug": "{{fields.from}}",
-      "summary": "/{{from}}/  →  {{to}}",
+      "summary": "{{fields.from}}  →  {{fields.to}}",
       "sortable_fields": [
         "from"
       ],

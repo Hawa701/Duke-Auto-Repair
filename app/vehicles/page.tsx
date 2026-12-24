@@ -8,6 +8,7 @@ import { vehicles } from "@/lib/vehicles";
 import "./vehicles.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/vehicles/" },
   title: "Vehicles We Service",
   description: `ASE-certified repair and maintenance for ${vehicles
     .map((vehicle) => vehicle.name)

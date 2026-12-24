@@ -12,6 +12,7 @@ import "./home.css";
 
 // Title and description: Master SEO Blueprint, section 1.
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: { absolute: "Auto Repair Shop in Alexandria, VA | Duke Auto Repair" },
   description:
     "Trusted auto repair shop in Alexandria, VA for over 20 years. ASE-certified mechanics, transparent flat-rate estimates & 24-month warranty. Book today!",

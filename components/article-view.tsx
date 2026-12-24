@@ -26,6 +26,7 @@ export function articleMetadata(article: PublishedArticle): Metadata {
         ? { absolute: article.title }
         : article.title,
     description,
+    alternates: { canonical: `${articleHref(article)}/` },
     openGraph: {
       type: "article",
       title: article.title,

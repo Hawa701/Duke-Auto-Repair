@@ -16,6 +16,7 @@ import { services } from "@/lib/services";
 import "./car-tips.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/car-tips/" },
   title: "Car Tips",
   description: `Car care articles and seasonal prep guides from the ASE-certified mechanics at ${business.name} in ${business.city}, ${business.region}.`,
 };

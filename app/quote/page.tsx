@@ -6,6 +6,7 @@ import { business } from "@/lib/business";
 import "./quote.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/quote/" },
   title: "Request a Quote",
   description: `Request an auto repair quote from ${business.name} in ${business.city}, ${business.region}. Tell us your vehicle's year, make, model and symptoms.`,
 };

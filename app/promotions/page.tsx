@@ -9,6 +9,7 @@ import "./coupons.css";
 
 // Title, description, H1 and header alt text: Master SEO Blueprint, section 1.
 export const metadata: Metadata = {
+  alternates: { canonical: "/promotions/" },
   title: {
     absolute: "Auto Repair Deals & Offers in Alexandria, VA | Duke Auto",
   },

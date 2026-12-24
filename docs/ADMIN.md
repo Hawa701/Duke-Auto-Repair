@@ -31,6 +31,14 @@ shop and its pages for AI assistants) are rebuilt from this content on every
 deploy, so new pages are listed automatically. Pages with "Hide from Google"
 on stay out of the sitemap.
 
+**One address per page.** The site's main address is
+`https://dukeautorepair.com/` (no www). Every page has a canonical tag
+pointing to its address with a trailing slash, and `www.`, `http://`,
+missing slashes and `/index.html` all forward there with a 301 (rules in
+`public/.htaccess`). After each deploy the workflow's "Check live addresses"
+step tests this, and that crawlers like Googlebot aren't shown a CAPTCHA
+(`scripts/check-live.sh`).
+
 Everything else (page layouts, the home page) is still changed in code.
 
 **Making a coupon landing page** (e.g. `/promotions/brake_coupon/`):
@@ -115,7 +123,7 @@ safe). Anyone with that private key can change the website.
 ### 5. Run the first deploy
 
 GitHub → **Actions → Build and deploy → Run workflow** (branch `main`). When
-it's green, open https://www.dukeautorepair.com and
+it's green, open https://dukeautorepair.com and
 https://admin.dukeautorepair.com.
 
 The first upload replaces everything in the website folder with the build,

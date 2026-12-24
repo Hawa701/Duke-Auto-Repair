@@ -7,3 +7,8 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# The admin is for staff only: keep it out of search results.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

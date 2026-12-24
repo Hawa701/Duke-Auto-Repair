@@ -21,6 +21,15 @@ expect() {
   fi
 }
 
+# SiteGround's bot protection sometimes answers GitHub's servers with a
+# CAPTCHA page (HTTP 202) for every request. Then nothing here can be
+# tested, which says nothing about the site, so skip with a warning.
+first=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$MAIN/")
+if [[ "$first" == 202 ]]; then
+  echo "::warning::SiteGround's bot protection showed this GitHub server a CAPTCHA (HTTP 202), so the live addresses couldn't be checked from here. Real search engines are recognised by SiteGround and aren't affected. Check by hand: https://www.dukeautorepair.com/ should open https://dukeautorepair.com/."
+  exit 0
+fi
+
 echo "== Main address"
 expect "$MAIN/" 200
 expect "$MAIN/about-us/" 200
@@ -50,7 +59,7 @@ for f in robots.txt llms.txt; do
 done
 curl -s -m 20 "$MAIN/sitemap.xml" | head -1 | grep -q 'encoding="UTF-8"' && echo "ok   /sitemap.xml declares UTF-8" || bad "/sitemap.xml has no UTF-8 declaration"
 
-echo "== Crawlers get the real page (no CAPTCHA or block)"
+echo "== Crawler user agents get the real page (SiteGround verifies real crawlers by IP, so this is a rough check)"
 for agent in \
   "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" \
   "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" \

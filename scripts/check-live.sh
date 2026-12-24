@@ -51,6 +51,10 @@ expect "https://www.dukeautorepair.com/about/" 301 "$MAIN/about-us/"
 expect "$MAIN/promotions/aligment_coupon" 301 "$MAIN/promotions/alignment_coupon/"
 expect "$MAIN/brake-repair/?utm_source=flyer" 200
 
+echo "== robots.txt"
+delays=$(curl -s -m 20 "$MAIN/robots.txt" | grep -i '^crawl-delay' | tr -d '\r' | paste -sd' ')
+[[ "$delays" == "Crawl-delay: 1" ]] && echo "ok   $delays" || bad "robots.txt crawl delay: ${delays:-none} (expected Crawl-delay: 1)"
+
 echo "== Text files read correctly (UTF-8)"
 # SiteGround sends .txt without a charset, so they must be plain ASCII
 # (which is valid UTF-8); the sitemap declares UTF-8 in its first line.

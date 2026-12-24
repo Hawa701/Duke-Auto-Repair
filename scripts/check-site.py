@@ -139,8 +139,9 @@ print("PASS internal page/section links, stylesheets, fonts, background images, 
 print("NOTE: These are document checks, not browser viewport or visual tests.")
 
 # sitemap.xml, robots.txt and llms.txt (written by scripts/build-content.mjs).
-status, body, _ = fetch("/sitemap.xml")
-assert status == 200, f"/sitemap.xml: HTTP {status}"
+# Served at /sitemap.xml by public/.htaccess; the local test server has no .htaccess.
+status, body, _ = fetch("/sitemap-pages.xml")
+assert status == 200, f"/sitemap-pages.xml: HTTP {status}"
 locations = re.findall(r"<loc>([^<]+)</loc>", body.decode("utf-8"))
 assert locations, "/sitemap.xml: no pages listed"
 for location in locations:

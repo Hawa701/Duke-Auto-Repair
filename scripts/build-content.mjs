@@ -395,7 +395,11 @@ async function writeSeoFiles({ services, articles, vehicles, pages, pagePaths })
 
   const urls = pagePaths.map(({ path: p, lastModified }) =>
     `  <url>\n    <loc>${xml(SITE + p)}</loc>\n${lastModified ? `    <lastmod>${lastModified}</lastmod>\n` : ""}  </url>`);
-  await fs.writeFile(path.join(pub, "sitemap.xml"),
+  // Written as sitemap-pages.xml and served at /sitemap.xml by public/.htaccess:
+  // SiteGround serves real files without running .htaccess, so a real
+  // sitemap.xml couldn't forward www.dukeautorepair.com/sitemap.xml.
+  await fs.rm(path.join(pub, "sitemap.xml"), { force: true });
+  await fs.writeFile(path.join(pub, "sitemap-pages.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 
   await fs.writeFile(path.join(pub, "robots.txt"), [
@@ -429,6 +433,8 @@ async function writeSeoFiles({ services, articles, vehicles, pages, pagePaths })
     `- Book online: ${business.bookingUrl}`,
     `- Warranty: ${business.warranty?.long ?? ""}`,
     `- Google rating: ${business.googleRating.rating} from ${Math.floor(business.googleRating.reviewCount / 10) * 10}+ reviews`,
+    // Same awards as the trust badges (components/trust-badges.tsx).
+    "- Recognition: CARFAX Top-Rated Service Center 2022-2025; BusinessRate Best of 2025 Winner",
     "",
     "## Main pages",
     "",

@@ -47,5 +47,6 @@ next-env.d.ts
 # built from content/ by scripts/build-content.mjs
 /lib/generated/
 /public/sitemap.xml
+/public/sitemap-pages.xml
 /public/robots.txt
 /public/llms.txt

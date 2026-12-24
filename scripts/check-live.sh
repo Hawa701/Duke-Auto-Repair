@@ -48,6 +48,8 @@ expect "$MAIN/index.html" 301 "$MAIN/"
 expect "$MAIN/brake-repair/index.html" 301 "$MAIN/brake-repair/"
 expect "$MAIN/services/brakes" 301 "$MAIN/brake-repair/"
 expect "https://www.dukeautorepair.com/about/" 301 "$MAIN/about-us/"
+expect "https://www.dukeautorepair.com/sitemap.xml" 301 "$MAIN/sitemap.xml"
+expect "http://dukeautorepair.com/sitemap.xml" 301 "$MAIN/sitemap.xml"
 expect "$MAIN/promotions/aligment_coupon" 301 "$MAIN/promotions/alignment_coupon/"
 expect "$MAIN/brake-repair/?utm_source=flyer" 200
 

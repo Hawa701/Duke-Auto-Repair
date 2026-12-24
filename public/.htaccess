@@ -73,6 +73,10 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://dukeautorepair.com/$1 [R=301,L]
+
+  # 7. The sitemap's file is sitemap-pages.xml; it's served at /sitemap.xml
+  #    from here so that the www and http forms of it forward (rules 5-6).
+  RewriteRule ^sitemap\.xml$ /sitemap-pages.xml [L]
 </IfModule>
 
 # Pages are UTF-8. (SiteGround serves .txt files itself, without .htaccess,
@@ -84,7 +88,7 @@ AddDefaultCharset UTF-8
 # 5 minutes instead, so an update shows within 5 minutes without flushing.
 # Files in _next/static have unique names per build and stay cacheable.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|txt)$">
+  <FilesMatch "\.(html|txt|xml)$">
     Header set Cache-Control "public, max-age=300"
   </FilesMatch>
 </IfModule>

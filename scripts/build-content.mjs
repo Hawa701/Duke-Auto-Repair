@@ -37,7 +37,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 // Admin pages and links also allow underscores, e.g. /promotions/brake_coupon/.
 const PAGE_SLUG = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
 const LINK_PATH = /^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/;
-const SITE = "https://www.dukeautorepair.com";
+const SITE = "https://dukeautorepair.com";
 // Pages that aren't made from content/ (see app/). Thank-you is left out: it's noindex.
 const FIXED_PAGES = ["/", "/about-us/", "/services/", "/vehicles/", "/reviews/", "/contact/", "/promotions/", "/car-tips/", "/quote/"];
 // Addresses a link must never take over.

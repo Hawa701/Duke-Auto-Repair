@@ -57,6 +57,7 @@ export async function generateMetadata({
   return {
     title: metaTitle ? { absolute: metaTitle } : heading,
     description: metaDescription ?? plainText(intro),
+    alternates: { canonical: `/${page.item.slug}/` },
   };
 }
 

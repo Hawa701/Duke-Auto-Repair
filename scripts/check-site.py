@@ -94,6 +94,9 @@ for route in ROUTES:
     assert "width=device-width" in viewport, f"{route}: missing device-width viewport"
     assert "user-scalable=no" not in viewport and "maximum-scale=1" not in viewport, f"{route}: browser zoom must remain available"
     assert any(node["attrs"].get("name") == "description" and node["attrs"].get("content") for node in document.tags("meta")), f"{route}: missing description"
+    canonical = [node["attrs"].get("href") for node in document.tags("link") if node["attrs"].get("rel") == "canonical"]
+    expected = "https://dukeautorepair.com" + (route.rstrip("/") + "/" if route != "/" else "/")
+    assert canonical == [expected], f"{route}: canonical should be {expected}, found {canonical}"
     ids = Counter(node["attrs"]["id"] for node in document.nodes if "id" in node["attrs"])
     assert all(count == 1 for count in ids.values()), f"{route}: duplicate IDs"
     assert sum(node["attrs"].get("aria-label") == "Main navigation" for node in document.tags("nav")) == 1, f"{route}: navigation duplicated"
@@ -144,7 +147,7 @@ for location in locations:
     path = urlsplit(location).path.rstrip("/") or "/"
     assert path in documents, f"/sitemap.xml: lists {location}, which isn't a checked page"
 status, body, _ = fetch("/robots.txt")
-assert status == 200 and b"Sitemap: https://www.dukeautorepair.com/sitemap.xml" in body, "/robots.txt: missing Sitemap line"
+assert status == 200 and b"Sitemap: https://dukeautorepair.com/sitemap.xml" in body, "/robots.txt: missing Sitemap line"
 status, body, _ = fetch("/llms.txt")
 assert status == 200 and body.startswith(b"# Duke Auto Repair"), "/llms.txt: missing"
 print(f"PASS sitemap.xml ({len(locations)} pages), robots.txt and llms.txt")

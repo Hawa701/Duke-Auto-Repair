@@ -6,6 +6,7 @@ import "./thank-you.css";
 // Step 2 of the coupon funnel (Coupon Cards, Thank-You Page & Email Copy
 // Guide, section 2). Personal to each visitor, so kept out of search results.
 export const metadata: Metadata = {
+  alternates: { canonical: "/thank-you-coupons/" },
   title: "Your Coupons",
   description:
     "Print or screenshot your Duke Auto Repair & Service coupons, then book your appointment online.",

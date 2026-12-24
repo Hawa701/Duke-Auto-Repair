@@ -15,7 +15,7 @@
 // shopCopyEmail), edited in the admin under Coupons. These are the fallbacks.
 const DEFAULT_FROM     = 'info@dukeautorepair.com';
 const COUPON_FROM_NAME = 'Duke Auto Repair & Service';
-const SITE_URL         = 'https://www.dukeautorepair.com';
+const SITE_URL         = 'https://dukeautorepair.com';
 // Main ShopGenie booking link (business.bookingUrl in lib/business.ts).
 const BOOKING_URL      = 'https://booking.shopgenie.io/?r=23ldgo';
 const SHOP_ADDRESS     = '5220 Duke St, Alexandria, VA 22304';

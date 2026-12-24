@@ -56,6 +56,12 @@ jobs:
           sleep 2
           python3 scripts/check-site.py http://127.0.0.1:8080
 
+      # Report on the live site as it is now (doesn't fail the check).
+      - name: Live site report
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: bash scripts/check-live.sh --report
+
       - uses: actions/upload-artifact@v4
         with:
           name: site
@@ -68,7 +74,7 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
     steps:
@@ -79,7 +85,9 @@ jobs:
       - uses: actions/checkout@v4
         if: env.SG_SSH_KEY != ''
         with:
-          sparse-checkout: admin
+          sparse-checkout: |
+            admin
+            scripts
 
       - uses: actions/download-artifact@v4
         if: env.SG_SSH_KEY != ''
@@ -141,3 +149,10 @@ jobs:
           # public/.htaccess), so the update shows within 5 minutes.
           echo "::notice::Uploaded. Changes show on the site within 5 minutes (SiteGround page cache)."
 
+      # SiteGround's page cache can serve the old page for up to 5 minutes,
+      # so wait, then check every address form reaches the main one.
+      - name: Check live addresses
+        if: env.SG_SSH_KEY != ''
+        run: |
+          sleep 330
+          bash scripts/check-live.sh

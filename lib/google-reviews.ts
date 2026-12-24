@@ -9,7 +9,7 @@ export type GoogleRatingData = {
 
 /**
  * Review count as shown on the site: rounded down to the nearest ten with a
- * plus (793 -> "790+"), so every badge matches the "790+ reviews" wording in
+ * plus (803 -> "800+"), so every badge matches the "800+ reviews" wording in
  * the page copy and stays true as new reviews come in.
  */
 export function reviewCountLabel(count: number): string {

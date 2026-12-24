@@ -5,51 +5,79 @@
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
-# Permanent redirects for retired URLs: the 2026 restructure and the page
-# URLs set by the Master SEO Blueprint. Each old URL goes straight to its
-# final page (no chains). The export uses trailing slashes.
+# Every page has one address: https://dukeautorepair.com/<page>/ (no www,
+# https, trailing slash). Every other form forwards there in one 301 step,
+# so Google doesn't index the same page twice.
+#
+# 1. Retired URLs (the 2026 restructure and the Master SEO Blueprint) go
+#    straight to their final page, from any host.
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
   # Core pages
-  RewriteRule ^about/?$ /about-us/ [R=301,L]
-  RewriteRule ^(coupons|specials)/?$ /promotions/ [R=301,L]
+  RewriteRule ^about/?$ https://dukeautorepair.com/about-us/ [R=301,L]
+  RewriteRule ^(coupons|specials)/?$ https://dukeautorepair.com/promotions/ [R=301,L]
 
   # Service pages
-  RewriteRule ^services/brakes/?$ /brake-repair/ [R=301,L]
-  RewriteRule ^services/engine-diagnostics/?$ /check-engine-light-diagnostic/ [R=301,L]
-  RewriteRule ^services/state-inspection/?$ /virginia-safety-inspection/ [R=301,L]
-  RewriteRule ^services/(tires-wheels|wheel-alignment)/?$ /wheel-alignment/ [R=301,L]
-  RewriteRule ^services/(maintenance|oil-change|bg-fluids|battery-services)/?$ /oil-change-service/ [R=301,L]
-  RewriteRule ^services/(ac-heating|air-conditioning)/?$ /car-ac-repair/ [R=301,L]
-  RewriteRule ^services/heating-system/?$ /car-heater-repair/ [R=301,L]
-  RewriteRule ^services/suspension-steering/?$ /suspension-repair/ [R=301,L]
-  RewriteRule ^services/transmission/?$ /transmission-repair/ [R=301,L]
+  RewriteRule ^services/brakes/?$ https://dukeautorepair.com/brake-repair/ [R=301,L]
+  RewriteRule ^services/engine-diagnostics/?$ https://dukeautorepair.com/check-engine-light-diagnostic/ [R=301,L]
+  RewriteRule ^services/state-inspection/?$ https://dukeautorepair.com/virginia-safety-inspection/ [R=301,L]
+  RewriteRule ^services/(tires-wheels|wheel-alignment)/?$ https://dukeautorepair.com/wheel-alignment/ [R=301,L]
+  RewriteRule ^services/(maintenance|oil-change|bg-fluids|battery-services)/?$ https://dukeautorepair.com/oil-change-service/ [R=301,L]
+  RewriteRule ^services/(ac-heating|air-conditioning)/?$ https://dukeautorepair.com/car-ac-repair/ [R=301,L]
+  RewriteRule ^services/heating-system/?$ https://dukeautorepair.com/car-heater-repair/ [R=301,L]
+  RewriteRule ^services/suspension-steering/?$ https://dukeautorepair.com/suspension-repair/ [R=301,L]
+  RewriteRule ^services/transmission/?$ https://dukeautorepair.com/transmission-repair/ [R=301,L]
 
   # Nov 2026: State Inspections & Emissions split into two pages. The
   # change list gave /services/... addresses; the pages live at the root
   # like every other service page, so those addresses redirect too.
-  RewriteRule ^emissions-test/?$ /virginia-safety-inspection/ [R=301,L]
-  RewriteRule ^services/virginia-safety-inspection/?$ /virginia-safety-inspection/ [R=301,L]
-  RewriteRule ^services/virginia-emissions-inspection/?$ /virginia-emissions-inspection/ [R=301,L]
+  RewriteRule ^emissions-test/?$ https://dukeautorepair.com/virginia-safety-inspection/ [R=301,L]
+  RewriteRule ^services/virginia-safety-inspection/?$ https://dukeautorepair.com/virginia-safety-inspection/ [R=301,L]
+  RewriteRule ^services/virginia-emissions-inspection/?$ https://dukeautorepair.com/virginia-emissions-inspection/ [R=301,L]
   # The old combined AC & Heating URL (/car-ac-repair/) is now the A/C page.
-  RewriteRule ^auto-air-conditioning-repair-alexandria-va/?$ /car-ac-repair/ [R=301,L]
-  RewriteRule ^services/(cooling-system-repair|car-heater-repair|car-ac-repair)/?$ /$1/ [R=301,L]
+  RewriteRule ^auto-air-conditioning-repair-alexandria-va/?$ https://dukeautorepair.com/car-ac-repair/ [R=301,L]
+  RewriteRule ^services/(cooling-system-repair|car-heater-repair|car-ac-repair)/?$ https://dukeautorepair.com/$1/ [R=301,L]
 
   # Vehicle pages that moved to the site root
-  RewriteRule ^vehicles/toyota/?$ /toyota-mechanic/ [R=301,L]
-  RewriteRule ^vehicles/honda/?$ /honda-repairs/ [R=301,L]
-  RewriteRule ^vehicles/nissan/?$ /nissan-repair-shop/ [R=301,L]
-  RewriteRule ^vehicles/ford/?$ /ford-service/ [R=301,L]
-  RewriteRule ^vehicles/hyundai/?$ /hyundai-maintenance/ [R=301,L]
-  RewriteRule ^vehicles/chevrolet/?$ /chevy-repair/ [R=301,L]
-  RewriteRule ^vehicles/jeep/?$ /jeep-repair-shop/ [R=301,L]
-  RewriteRule ^vehicles/lexus/?$ /lexus-mechanic/ [R=301,L]
+  RewriteRule ^vehicles/toyota/?$ https://dukeautorepair.com/toyota-mechanic/ [R=301,L]
+  RewriteRule ^vehicles/honda/?$ https://dukeautorepair.com/honda-repairs/ [R=301,L]
+  RewriteRule ^vehicles/nissan/?$ https://dukeautorepair.com/nissan-repair-shop/ [R=301,L]
+  RewriteRule ^vehicles/ford/?$ https://dukeautorepair.com/ford-service/ [R=301,L]
+  RewriteRule ^vehicles/hyundai/?$ https://dukeautorepair.com/hyundai-maintenance/ [R=301,L]
+  RewriteRule ^vehicles/chevrolet/?$ https://dukeautorepair.com/chevy-repair/ [R=301,L]
+  RewriteRule ^vehicles/jeep/?$ https://dukeautorepair.com/jeep-repair-shop/ [R=301,L]
+  RewriteRule ^vehicles/lexus/?$ https://dukeautorepair.com/lexus-mechanic/ [R=301,L]
   # The Vehicle Content guide moved BMW from /bmw-repair/ to /bmw-service/.
-  RewriteRule ^bmw-repair/?$ /bmw-service/ [R=301,L]
+  RewriteRule ^bmw-repair/?$ https://dukeautorepair.com/bmw-service/ [R=301,L]
   # Makes the shop no longer lists go to the Vehicles page.
-  RewriteRule ^vehicles/(subaru|kia|acura|mazda|gmc|cadillac|dodge|ram|chrysler)/?$ /vehicles/ [R=301,L]
+  RewriteRule ^vehicles/(subaru|kia|acura|mazda|gmc|cadillac|dodge|ram|chrysler)/?$ https://dukeautorepair.com/vehicles/ [R=301,L]
+
+  # 2. Short links made in the admin (scripts/write-redirects.mjs puts them here).
+  # ADMIN LINKS
+
+  # 3. /page/index.html -> /page/
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+  RewriteRule ^(.*/)?index\.html$ https://dukeautorepair.com/$1 [R=301,L]
+
+  # 4. A page without its trailing slash -> with it (and on the main host).
+  #    Done here because Apache's own slash redirect can fall back to http://.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://dukeautorepair.com/$1/ [R=301,L]
+
+  # 5. www.dukeautorepair.com (or any other host name) -> https://dukeautorepair.com
+  RewriteCond %{HTTP_HOST} !^dukeautorepair\.com$ [NC]
+  RewriteRule ^(.*)$ https://dukeautorepair.com/$1 [R=301,L]
+
+  # 6. http:// -> https:// (SiteGround's proxy may pass https as X-Forwarded-Proto).
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://dukeautorepair.com/$1 [R=301,L]
 </IfModule>
+
+# Text files (robots.txt, llms.txt) and XML are UTF-8.
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml .json
 
 # SiteGround's page cache keeps a page for 12 hours unless told otherwise,
 # which hid new deploys. Pages (and Next.js's page data files) are kept for

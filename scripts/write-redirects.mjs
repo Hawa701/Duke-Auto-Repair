@@ -8,13 +8,12 @@ const htaccess = path.join(ROOT, "out", ".htaccess");
 const links = JSON.parse(await fs.readFile(path.join(ROOT, "lib", "generated", "links.json"), "utf8"));
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const rules = links.map(
-  ({ from, to }) => `  RewriteRule ^${escape(from)}/?$ ${to.replace(/ /g, "%20")} [R=301,L,NC]`,
-);
+// Links inside the site go straight to the main address (one redirect, not two).
+const target = (to) => (to.startsWith("/") ? `https://dukeautorepair.com${to}` : to).replace(/ /g, "%20");
+const rules = links.map(({ from, to }) => `  RewriteRule ^${escape(from)}/?$ ${target(to)} [R=301,L,NC]`);
+const MARKER = "  # ADMIN LINKS";
 let text = await fs.readFile(htaccess, "utf8");
-text = text.replace(/\n# BEGIN admin links[\s\S]*?# END admin links\n/, "\n");
-if (rules.length) {
-  text += `\n# BEGIN admin links (admin → Short links; written by scripts/write-redirects.mjs)\n<IfModule mod_rewrite.c>\n  RewriteEngine On\n${rules.join("\n")}\n</IfModule>\n# END admin links\n`;
-}
+if (!text.includes(MARKER)) throw new Error(`out/.htaccess has no "${MARKER.trim()}" line to put the short links at`);
+text = text.replace(MARKER, rules.length ? rules.join("\n") : "  # (none yet)");
 await fs.writeFile(htaccess, text);
 console.log(`Short links: ${rules.length} written to out/.htaccess`);

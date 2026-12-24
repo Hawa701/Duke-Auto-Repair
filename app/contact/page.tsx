@@ -8,6 +8,7 @@ import "./contact.css";
 
 // Title, description, H1 and header alt text: Master SEO Blueprint, section 1.
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact/" },
   title: {
     absolute: "Contact Us & Reviews | Duke Auto Repair Alexandria, VA",
   },

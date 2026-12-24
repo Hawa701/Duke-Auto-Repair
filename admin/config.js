@@ -19,8 +19,8 @@ window.DUKE_CMS_CONFIG = {
       "deleteMedia": "Admin: delete “{{path}}”"
     }
   },
-  "site_url": "https://www.dukeautorepair.com",
-  "display_url": "https://www.dukeautorepair.com",
+  "site_url": "https://dukeautorepair.com",
+  "display_url": "https://dukeautorepair.com",
   "app_title": "Duke Auto CMS",
   "logo": {
     "src": "https://admin.dukeautorepair.com/logo.png"

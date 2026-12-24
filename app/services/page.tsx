@@ -10,6 +10,7 @@ import { serviceGroups } from "@/lib/services";
 import "./services.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/" },
   title: "Services",
   description: `Brakes, engine diagnostics, Virginia state inspections, tires and alignment, maintenance, AC and heating, suspension and transmission repair at ${business.name} in ${business.city}, ${business.region}.`,
 };

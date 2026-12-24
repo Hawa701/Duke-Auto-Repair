@@ -12,6 +12,7 @@ import "./about.css";
 
 // Title, description, H1 and header alt text: Master SEO Blueprint, section 1.
 export const metadata: Metadata = {
+  alternates: { canonical: "/about-us/" },
   title: {
     absolute: "About Us | ASE Certified Mechanics in Alexandria, VA",
   },

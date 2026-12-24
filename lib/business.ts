@@ -31,7 +31,7 @@ const [area, prefix, line] = [digits.slice(0, 3), digits.slice(3, 6), digits.sli
 export const business = {
   name: "Duke Auto Repair & Service",
   shortName: "Duke Auto Repair",
-  siteUrl: "https://www.dukeautorepair.com",
+  siteUrl: "https://dukeautorepair.com",
   street: "5220 Duke St",
   city: "Alexandria",
   region: "VA",

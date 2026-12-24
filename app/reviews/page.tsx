@@ -7,6 +7,7 @@ import PageHeader from "@/components/page-header";
 import "./reviews.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/reviews/" },
   title: "Reviews",
   description: `Explore customer feedback and find ${business.name}'s Google reviews in ${business.city}, ${business.region}.`,
 };

@@ -405,6 +405,10 @@ async function writeSeoFiles({ services, articles, vehicles, pages, pagePaths })
     // The email scripts aren't pages.
     "Disallow: /send-quote.php",
     "Disallow: /send-coupons.php",
+    // SiteGround adds "Crawl-delay: 10" unless robots.txt sets its own value;
+    // 1 second is the lowest it allows. (Google ignores Crawl-delay; Bing
+    // and others follow it, so 10 would slow them down.)
+    "Crawl-delay: 1",
     "",
     `Sitemap: ${SITE}/sitemap.xml`,
     "",

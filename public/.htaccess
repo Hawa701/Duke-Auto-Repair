@@ -75,9 +75,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://dukeautorepair.com/$1 [R=301,L]
 </IfModule>
 
-# Text files (robots.txt, llms.txt) and XML are UTF-8.
+# Pages are UTF-8. (SiteGround serves .txt files itself, without .htaccess,
+# so robots.txt and llms.txt are written as plain ASCII.)
 AddDefaultCharset UTF-8
-AddCharset UTF-8 .txt .xml .json
 
 # SiteGround's page cache keeps a page for 12 hours unless told otherwise,
 # which hid new deploys. Pages (and Next.js's page data files) are kept for

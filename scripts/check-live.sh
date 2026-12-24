@@ -42,18 +42,20 @@ expect "https://www.dukeautorepair.com/about/" 301 "$MAIN/about-us/"
 expect "$MAIN/promotions/aligment_coupon" 301 "$MAIN/promotions/alignment_coupon/"
 expect "$MAIN/brake-repair/?utm_source=flyer" 200
 
-echo "== Text files are UTF-8"
-for f in robots.txt llms.txt sitemap.xml; do
-  type=$(curl -s -o /dev/null -m 20 -w '%{content_type}' "$MAIN/$f")
-  [[ "${type,,}" == *utf-8* ]] && echo "ok   /$f: $type" || bad "/$f: $type (no UTF-8 charset)"
+echo "== Text files read correctly (UTF-8)"
+# SiteGround sends .txt without a charset, so they must be plain ASCII
+# (which is valid UTF-8); the sitemap declares UTF-8 in its first line.
+for f in robots.txt llms.txt; do
+  if curl -s -m 20 "$MAIN/$f" | LC_ALL=C grep -q '[^ -~[:space:]]'; then bad "/$f has non-ASCII characters"; else echo "ok   /$f is plain ASCII"; fi
 done
+curl -s -m 20 "$MAIN/sitemap.xml" | head -1 | grep -q 'encoding="UTF-8"' && echo "ok   /sitemap.xml declares UTF-8" || bad "/sitemap.xml has no UTF-8 declaration"
 
 echo "== Crawlers get the real page (no CAPTCHA or block)"
 for agent in \
   "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" \
   "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" \
   "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.1; +https://openai.com/gptbot)"; do
-  name=$(grep -oE '(Googlebot|bingbot|GPTBot)' <<<"$agent")
+  name=$(grep -oE '(Googlebot|bingbot|GPTBot)' <<<"$agent" | head -1)
   body=$(curl -s -m 20 -A "$agent" -w '\n%{http_code}' "$MAIN/brake-repair/")
   code=${body##*$'\n'}
   if [[ "$code" == 200 && "$body" == *"<h1"* && "${body,,}" != *captcha* ]]; then
@@ -62,6 +64,10 @@ for agent in \
     bad "$name: HTTP $code$( [[ "${body,,}" == *captcha* ]] && echo ', CAPTCHA page')"
   fi
 done
+
+echo "== Subdomains that copy the site forward to it"
+expect "https://test.dukeautorepair.com/" 301 "$MAIN/"
+expect "https://dasboard.dukeautorepair.com/about-us/" 301 "$MAIN/about-us/"
 
 echo "== Subdomains (report only)"
 for host in test dashboard dasboard admin; do

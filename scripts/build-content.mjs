@@ -374,6 +374,17 @@ async function checkCoupons() {
 const xml = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Plain text for llms.txt: "[link](/path/)" and "**bold**" become plain words.
 const plain = (text) => String(text ?? "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").trim();
+// SiteGround serves .txt files without a charset, so some readers would show
+// "–" or "’" as garbage. robots.txt and llms.txt are kept to plain ASCII.
+const ascii = (text) =>
+  text
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u2026/g, "...")
+    .replace(/\u00A0/g, " ")
+    .normalize("NFKD")
+    .replace(/[^\x00-\x7F]/g, "");
 const clock = (time) => {
   const [hours, minutes] = time.split(":").map(Number);
   return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
@@ -436,7 +447,7 @@ async function writeSeoFiles({ services, articles, vehicles, pages, pagePaths })
     ...(published.length ? ["", "## Car Tips", "", ...published.map((a) => line(a.title, a.root ? `/${a.slug}/` : `/car-tips/${a.slug}/`, a.subheading))] : []),
     "",
   ].join("\n");
-  await fs.writeFile(path.join(pub, "llms.txt"), llms);
+  await fs.writeFile(path.join(pub, "llms.txt"), ascii(llms));
 }
 
 export async function buildContent() {

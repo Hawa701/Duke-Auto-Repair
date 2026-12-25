@@ -1,0 +1,18 @@
+{
+  "location": "promotions",
+  "slug": "demo-page",
+  "title": "Winter Service Special (Demo Page)",
+  "metaTitle": "",
+  "metaDescription": "",
+  "intro": "This is a demo page made in the Duke Auto CMS. Book your winter check-up today.",
+  "image": "/images/hero.jpg",
+  "imageAlt": "",
+  "imagePosition": "center 50%",
+  "coupons": [
+    "VAINSP5"
+  ],
+  "sections": [],
+  "buttonLabel": "Book an Appointment",
+  "buttonLink": "",
+  "hideFromSearch": false
+}

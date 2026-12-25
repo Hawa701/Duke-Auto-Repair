@@ -651,7 +651,7 @@ window.DUKE_CMS_CONFIG = {
               "value": "root"
             }
           ],
-          "hint": "Promotions: dukeautorepair.com/promotions/<address>/. Site root: dukeautorepair.com/<address>/."
+          "hint": "Promotions: dukeautorepair.com/promotions/page-address/. Site root: dukeautorepair.com/page-address/."
         },
         {
           "name": "slug",
@@ -684,7 +684,7 @@ window.DUKE_CMS_CONFIG = {
           "name": "intro",
           "label": "Intro",
           "widget": "text",
-          "hint": "The first paragraph shows under the headline; a blank line starts a new paragraph below it. Use **bold** and [link text](/page-address/) for links."
+          "hint": "The first paragraph shows under the headline; a blank line starts a new paragraph below it. Write `**bold**` for bold and `[link text](/page-address/)` for a link."
         },
         {
           "name": "image",
@@ -733,7 +733,7 @@ window.DUKE_CMS_CONFIG = {
               "name": "body",
               "label": "Text",
               "widget": "text",
-              "hint": "A blank line starts a new paragraph. Use **bold** and [link text](/page-address/)."
+              "hint": "A blank line starts a new paragraph. Write `**bold**` for bold and `[link text](/page-address/)` for a link."
             }
           ]
         },

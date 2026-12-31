@@ -47,6 +47,12 @@ Everything else (page layouts, the home page) is still changed in code.
    then headline, intro, photo, and the coupon's promo code under "Coupons on this page".
 3. Save. The page is live in about 5 minutes.
 
+Deleting a coupon that a page uses doesn't stop the site from publishing:
+the coupon disappears from that page, and if it was the page's only coupon
+the page shows "This offer has ended" with a link to the current coupons.
+The GitHub Actions run shows a yellow note naming the page; edit or delete
+the page in Pages.
+
 **Photos:** uploads are resized to at most 1600px and saved as WebP
 automatically, so they load as fast as the site's other photos. Every photo
 needs alt text.

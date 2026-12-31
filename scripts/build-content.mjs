@@ -46,6 +46,10 @@ const RESERVED = /^(_next|images|fonts|admin|send-[a-z]+\.php|404|sitemap\.xml|r
 const problems = [];
 const problem = (file, message) =>
   problems.push(`${path.relative(ROOT, file)}: ${message}`);
+// Things worth knowing that shouldn't stop the site from publishing.
+const warnings = [];
+const warn = (file, message) =>
+  warnings.push(`${path.relative(ROOT, file)}: ${message}`);
 
 /* ---------- Markdown (article bodies) ---------- */
 
@@ -295,7 +299,9 @@ async function buildPages(couponCodes) {
     if (data.image) await checkImage(file, data.image, "photo");
     else problem(file, "needs a photo for the top of the page");
     for (const code of data.coupons ?? []) {
-      if (!couponCodes.has(code)) problem(file, `coupon ${code} doesn't exist (check Business details & coupons → Coupons)`);
+      // A deleted coupon just disappears from the page (it then says the offer
+      // has ended), so deleting coupons in the admin never blocks a deploy.
+      if (!couponCodes.has(code.trim().toUpperCase())) warn(file, `coupon ${code} no longer exists, so the page shows "This offer has ended". Edit or delete the page in admin → Pages.`);
     }
     for (const [index, section] of (data.sections ?? []).entries()) {
       if (!section?.title || !section?.body) problem(file, `section ${index + 1} needs a title and text`);
@@ -462,6 +468,7 @@ async function writeSeoFiles({ services, articles, vehicles, pages, pagePaths })
 
 export async function buildContent() {
   problems.length = 0;
+  warnings.length = 0;
   const services = await buildServices();
   const serviceSlugs = new Set();
   for (const service of services) {
@@ -500,11 +507,16 @@ export async function buildContent() {
     promoSeen.add(page.path);
   }
   const links = await buildLinks(taken);
-  return { services, articles, vehicles, pages, links, pagePaths, problems: [...problems] };
+  return { services, articles, vehicles, pages, links, pagePaths, problems: [...problems], warnings: [...warnings] };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { services, articles, vehicles, pages, links, pagePaths, problems: found } = await buildContent();
+  const { services, articles, vehicles, pages, links, pagePaths, problems: found, warnings: notes } = await buildContent();
+  for (const message of notes) {
+    console.warn(`Note: ${message}`);
+    // Shows as a yellow note on the GitHub Actions run.
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning::${message}`);
+  }
   if (found.length) {
     console.error(`\nContent check failed (${found.length} problem${found.length > 1 ? "s" : ""}):`);
     for (const message of found) console.error(`  - ${message}`);

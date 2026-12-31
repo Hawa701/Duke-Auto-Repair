@@ -66,6 +66,14 @@ export default function CustomPageView({ page }: { page: CustomPage }) {
             </div>
           )}
 
+          {page.coupons.length > 0 && coupons.length === 0 && (
+            <div className="custom-page__ended" role="status">
+              <strong>This offer has ended.</strong> See our{" "}
+              <a href="/promotions/">current coupons</a> or call{" "}
+              <a href={business.phoneHref}>{business.phoneLocal}</a>.
+            </div>
+          )}
+
           {coupons.length > 0 && (
             <ul
               className={`custom-page__coupons${coupons.length === 1 ? " is-single" : ""}`}

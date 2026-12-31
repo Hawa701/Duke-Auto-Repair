@@ -3,11 +3,10 @@
  * Request a Quote handler (static site on SiteGround, which runs PHP).
  * Emails each request from /quote/ to the shop. Posted to by
  * components/quote-form.tsx; also works without JavaScript (redirects back).
- *
- * Keep QUOTE_TO in step with business.email in lib/business.ts.
  */
 
-const QUOTE_TO = 'service@dukeautorepair.com';
+// Where quote requests are emailed (the shop asked for info@, Dec 2026).
+const QUOTE_TO = 'info@dukeautorepair.com';
 // Sender must be an address on this domain so the host's mail server accepts it.
 const QUOTE_FROM = 'website@dukeautorepair.com';
 const MAX_PER_HOUR = 5;      // per visitor IP
